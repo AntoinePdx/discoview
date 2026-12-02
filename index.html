@@ -52,6 +52,9 @@ h1{margin:0;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em
 .tools input{flex:1}
 .tools select{max-width:42%;appearance:none;-webkit-appearance:none;padding-right:10px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.chipbar{flex:none;padding:0 16px 8px;background:var(--bg)}
+.chipbar.stick{position:sticky;top:0;z-index:6;padding-top:8px;margin-top:-8px}
+.chipbar.stick.stuck{box-shadow:0 8px 12px -10px rgba(var(--shc),.5)}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;height:30px;padding:0 12px;border-radius:15px;border:1px solid rgba(var(--tint),.25);background:transparent;color:var(--ink);font-size:13px;white-space:nowrap}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
@@ -93,10 +96,13 @@ h1{margin:0;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em
 /* Vitrine */
 .vtwrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:4px}
 .vtstage{position:relative;flex:none;overflow:hidden}
-.vtscroll{position:absolute;inset:0;z-index:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 calc(50% - var(--st) / 2);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.vtscroll{position:absolute;inset:0;z-index:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .vtscroll::-webkit-scrollbar{display:none}
 .vs{flex:none;width:var(--st);height:100%;scroll-snap-align:center}
-.vlayer{position:absolute;inset:0;z-index:2;pointer-events:none}
+.vpad{flex:none;width:calc(50% - var(--st) / 2)}
+.vlayer{position:sticky;left:0;flex:none;width:100%;height:100%;margin-right:-100%;z-index:2;pointer-events:none}
+.vsda .vc{animation:vtc linear both;animation-timeline:scroll(nearest inline);animation-range:var(--r0) var(--r1)}
+.vsda .vc .front i{animation:vts linear both;animation-timeline:scroll(nearest inline);animation-range:var(--r0) var(--r1)}
 .vfloor{position:absolute;left:0;right:0;top:calc(20px + var(--cw));bottom:0;z-index:3;background:linear-gradient(to bottom,rgba(var(--bgc),0),rgba(var(--bgc),.75));pointer-events:none}
 .vc{position:absolute;left:50%;top:20px;width:var(--cw);height:var(--cw);margin-left:calc(var(--cw) / -2);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .vc.flipped .vf.back{pointer-events:auto}
@@ -112,7 +118,8 @@ h1{margin:0;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em
 .vf.back{transform:rotateY(180deg);background:var(--card);box-shadow:0 14px 26px rgba(var(--shc),.22);padding:14px;display:flex;flex-direction:column;gap:6px;overflow:hidden;text-align:left}
 .vf.back b{font-family:"Inter Tight",Inter,sans-serif;font-size:16px;line-height:1.15}
 .vf.back small{font-size:11px;color:var(--acct)}
-.vf.back ol{margin:4px 0 0;padding:0;list-style:none;font-size:11px;line-height:1.55;color:var(--ink);flex:1;overflow:hidden}
+.vf.back ol{margin:4px -6px 0 0;padding:0 6px 0 0;list-style:none;font-size:11px;line-height:1.55;color:var(--ink);flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent);mask-image:linear-gradient(to bottom,#000 88%,transparent);padding-bottom:10px}
+.vf.back ol li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vf.back ol span{color:var(--mute);display:inline-block;width:24px}
 .vf.back .vbb{display:flex;gap:6px}
 .vf.back .vbb .btn{height:34px;padding:0 10px;font-size:12px;border-radius:9px;flex:1}
@@ -594,7 +601,7 @@ function viewCollection() {
   if (uf.length) {
     const unc = S.folders.find((x) => x.id === 1);
     const fc = (id, name, n) => '<button class="chip' + (S.folder === id ? ' on' : '') + '" data-folder="' + id + '">' + esc(name) + (n != null ? ' <small>' + n + '</small>' : '') + '</button>';
-    chips += fc(0, 'Tous') + uf.map((x) => fc(x.id, x.name, x.count)).join('') + (unc && unc.count ? fc(1, 'Non classés', unc.count) : '');
+    chips += fc(0, 'Tous') + uf.slice().sort((a, b) => b.count - a.count || COLL.compare(a.name, b.name)).map((x) => fc(x.id, x.name, x.count)).join('') + (unc && unc.count ? fc(1, 'Non classés', unc.count) : '');
   } else {
     const isFam = f && f.type === 'family';
     chips += '<button class="chip' + (!isFam ? ' on' : '') + '" data-family="">Tous</button>' +
@@ -607,7 +614,7 @@ function viewCollection() {
     '<div class="modes"><div class="seg seg3" role="group" aria-label="Mode d’affichage">' + views.map(([k, l]) => '<button data-view="' + k + '" class="' + (S.view === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
     (S.view === 'mur' ? sizesHtml() : '') + '</div>' +
     '<div class="tools"><input id="q" type="search" enterkeyhint="search" placeholder="Disque, artiste, label…" value="' + esc(S.q) + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">' + (S.view === 'frise' ? '' : sortSel) + '</div>' +
-    '<div class="chips">' + chips + '</div>') + '<section id="view" style="flex:1;display:flex;flex-direction:column"></section>';
+    '') + '<div class="chipbar' + (S.view === 'mur' ? ' stick' : '') + '"><div class="chips">' + chips + '</div></div>' + '<section id="view" style="flex:1;display:flex;flex-direction:column"></section>';
 }
 
 function sizesHtml() {
@@ -690,6 +697,23 @@ function vX(d) {
   const a = Math.abs(d), s = d < 0 ? -1 : 1, cg = V.cw * 0.54, side = V.cw * 0.062;
   return s * (a <= 1 ? a * cg : cg + (a - 1) * side);
 }
+// Animations pilotées par le défilement (Safari 26+, Chrome) : le navigateur place les pochettes lui-même,
+// sans attendre le script à chaque image. Sinon, le script s'en charge (même géométrie).
+const SDA = (() => { try { return CSS.supports('animation-timeline: scroll(nearest inline)') && CSS.supports('animation-range: 0px 10px'); } catch (_) { return false; } })();
+const VR = 9; // nombre de crans couverts de chaque côté par l'animation d'une pochette
+function vTf(d) {
+  const m = Math.min(Math.abs(d), 1), k = clamp(d, -1, 1);
+  return 'translate3d(' + vX(d).toFixed(2) + 'px,0,0) perspective(800px) translateZ(' + (-m * V.cw * 0.55).toFixed(2) + 'px) rotateY(' + (-k * 70).toFixed(2) + 'deg)';
+}
+function vKeyframes() {
+  if (!SDA) return;
+  let st = document.getElementById('vtkf');
+  if (!st) { st = document.createElement('style'); st.id = 'vtkf'; document.head.appendChild(st); }
+  const key = (d) => ((VR - d) / (2 * VR) * 100).toFixed(4) + '%';
+  const z = (d) => 1000 - Math.round(Math.abs(d) * 2);
+  st.textContent = '@keyframes vtc{' + [VR, 1, 0, -1, -VR].map((d) => key(d) + '{transform:' + vTf(d) + ';z-index:' + z(d) + '}').join('') + '}' +
+    '@keyframes vts{' + [VR, 1, 0, -1, -VR].map((d) => key(d) + '{opacity:' + (Math.min(Math.abs(d), 1) * 0.32) + '}').join('') + '}';
+}
 function renderVitrine(v, items) {
   V.list = items; V.nodes = new Map(); V.free = []; V.lastC = -1; V.pre = new Set(); V.scrubI = -1;
   // Taille des pochettes selon la place disponible (largeur et hauteur d'écran).
@@ -699,7 +723,9 @@ function renderVitrine(v, items) {
   const H = Math.round(V.cw * 1.42 + 22);
   let slots = '';
   for (let i = 0; i < items.length; i++) slots += '<div class="vs"></div>';
-  v.innerHTML = '<div class="vtwrap"><div class="vtstage" style="height:' + H + 'px;--cw:' + V.cw + 'px;--st:' + V.step + 'px"><div class="vtscroll" id="vts">' + slots + '</div><div class="vlayer" id="vtl"></div><div class="vfloor"></div></div>' +
+  V.sda = SDA;
+  vKeyframes();
+  v.innerHTML = '<div class="vtwrap"><div class="vtstage' + (V.sda ? ' vsda' : '') + '" style="height:' + H + 'px;--cw:' + V.cw + 'px;--st:' + V.step + 'px"><div class="vtscroll" id="vts"><div class="vlayer" id="vtl"></div><div class="vpad"></div>' + slots + '<div class="vpad"></div></div><div class="vfloor"></div></div>' +
     '<div class="flowinfo"><img id="vti" alt="" decoding="async"><div class="tx"><span class="t" id="vtt"></span><span class="a" id="vta"></span><span class="m" id="vtm"></span></div>' +
     '<button class="go" id="vtgo" aria-label="Ouvrir la fiche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
     '<div class="scrub" id="vtscrub" aria-label="Parcourir rapidement"><div class="tr"></div><div class="th" id="vtth"></div><div class="bub" id="vtbub"></div></div>' +
@@ -710,6 +736,7 @@ function renderVitrine(v, items) {
   sc.addEventListener('scroll', () => { if (!V.raf) V.raf = requestAnimationFrame(() => { V.raf = 0; drawVitrine(); }); }, { passive: true });
   // Toucher une pochette : on retrouve laquelle d'après la position du doigt.
   sc.addEventListener('click', (e) => {
+    if (e.target.closest('.vc')) return; // dos de pochette retournée : géré par le calque
     const r = sc.getBoundingClientRect(), ox = e.clientX - (r.left + r.width / 2), n = V.list.length;
     const pos = sc.scrollLeft / V.step, c = clamp(Math.round(pos), 0, n - 1);
     let i = c;
@@ -753,8 +780,8 @@ function assignCover(n, it) {
 function backHtml(it) {
   const d = S.details[it.id];
   const q = encodeURIComponent((it.artist + ' ' + it.title).replace(/[()]/g, ''));
-  const tracks = d ? d.tracks.slice(0, 9).map((t) => '<li><span>' + esc(t.p) + '</span>' + esc(t.t) + '</li>').join('') + (d.tracks.length > 9 ? '<li><span></span>…</li>' : '') : '<li>Chargement…</li>';
-  return '<b>' + esc(it.title) + '</b><small>' + esc(it.artist + ' · ' + yearTxt(it)) + '</small><ol>' + tracks + '</ol>' +
+  const tracks = d ? d.tracks.map((t) => '<li><span>' + esc(t.p) + '</span>' + esc(t.t) + '</li>').join('') : '<li>Chargement…</li>';
+  return '<b>' + esc(it.title) + '</b><small>' + esc(it.artist + ' · ' + yearTxt(it)) + (d && d.tracks.length > 8 ? ' · ' + d.tracks.length + ' titres' : '') + '</small><ol>' + tracks + '</ol>' +
     '<div class="vbb"><button class="btn" data-open="' + it.id + '">Fiche</button><a class="btn ghost" target="_blank" rel="noopener" href="https://open.spotify.com/search/' + q + '">Spotify</a></div>';
 }
 async function flipCover(i) {
@@ -790,13 +817,14 @@ function drawVitrine() {
     let el = V.free.pop();
     if (!el) { el = makeCover(); V.layer.appendChild(el); }
     assignCover(el, V.list[i]);
+    if (V.sda) { el.style.setProperty('--r0', ((i - VR) * V.step) + 'px'); el.style.setProperty('--r1', ((i + VR) * V.step) + 'px'); }
     el.style.visibility = '';
     el._tf = el._o = el._z = '';
     V.nodes.set(i, el);
   }
   // On n'écrit que ce qui change : au-delà d'une pochette du centre, seule la translation bouge.
   const zd = V.cw * 0.55;
-  for (const [i, el] of V.nodes) {
+  if (!V.sda) for (const [i, el] of V.nodes) {
     const d = i - pos, a = Math.abs(d), m = Math.min(a, 1), k = clamp(d, -1, 1);
     const tf = 'translate3d(' + vX(d).toFixed(1) + 'px,0,0) perspective(800px) translateZ(' + (-m * zd).toFixed(1) + 'px) rotateY(' + (-k * 70).toFixed(1) + 'deg)';
     if (el._tf !== tf) { el._tf = tf; el.style.transform = tf; }
@@ -903,6 +931,10 @@ function renderFriseV(v, items, by, years) {
   };
   F.upd();
 }
+document.getElementById('main').addEventListener('scroll', () => {
+  const cb = document.querySelector('.chipbar.stick');
+  if (cb) cb.classList.toggle('stuck', cb.getBoundingClientRect().top <= document.getElementById('main').getBoundingClientRect().top + 0.5 && document.getElementById('main').scrollTop > 0);
+}, { passive: true });
 let fTick = 0;
 document.getElementById('main').addEventListener('scroll', () => { if (F.upd && !fTick) fTick = requestAnimationFrame(() => { fTick = 0; if (F.upd) F.upd(); }); }, { passive: true });
 
