@@ -81,6 +81,7 @@ h1{margin:0;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em
 .cov .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;font-size:11px;text-align:center;color:rgba(255,255,255,.85)}
 /* Infos du disque sélectionné (bac) */
 .flowinfo{display:flex;align-items:center;gap:14px;padding:0 20px;height:72px;flex:none;contain:layout paint style}
+.flowinfo img{background:var(--ph);}
 .flowinfo img,.flowinfo .ph2{width:60px;height:60px;border-radius:4px;object-fit:cover;flex:none;box-shadow:0 6px 14px rgba(var(--shc),.16)}
 .flowinfo .tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .flowinfo .t{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:21px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -90,19 +91,22 @@ h1{margin:0;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em
 .flowinfo .go:active,.btn:active,.iconbtn:active{transform:scale(.94)}
 .flowinfo .go{width:44px;height:44px;border-radius:22px;border:0;background:var(--amber);color:var(--dark);display:flex;align-items:center;justify-content:center;flex:none}
 /* Vitrine */
-.vtstage{position:relative;height:300px;flex:none}
-.vfloor{position:absolute;left:0;right:0;top:206px;bottom:0;background:linear-gradient(to bottom,rgba(var(--bgc),0),rgba(var(--bgc),.7));pointer-events:none}
-.vtscroll{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 calc(50% - 15px);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.vtwrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:4px}
+.vtstage{position:relative;flex:none;overflow:hidden}
+.vtscroll{position:absolute;inset:0;z-index:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 calc(50% - var(--st) / 2);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .vtscroll::-webkit-scrollbar{display:none}
-.vs{flex:none;width:30px;height:100%;position:relative;scroll-snap-align:center}
-.vc{position:absolute;left:50%;top:30px;width:172px;height:172px;margin-left:-86px;will-change:transform;cursor:pointer;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vs{flex:none;width:var(--st);height:100%;scroll-snap-align:center}
+.vlayer{position:absolute;inset:0;z-index:2;pointer-events:none}
+.vfloor{position:absolute;left:0;right:0;top:calc(20px + var(--cw));bottom:0;z-index:3;background:linear-gradient(to bottom,rgba(var(--bgc),0),rgba(var(--bgc),.75));pointer-events:none}
+.vc{position:absolute;left:50%;top:20px;width:var(--cw);height:var(--cw);margin-left:calc(var(--cw) / -2);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vc.flipped .vf.back{pointer-events:auto}
 .vflip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .vc.flipped .vflip{transform:rotateY(180deg)}
 .vf{position:absolute;inset:0;border-radius:3px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .vf.front{background:var(--ph) center/cover no-repeat;box-shadow:0 14px 26px rgba(var(--shc),.22)}
-.vf.front .vr{position:absolute;left:0;right:0;top:calc(100% + 3px);height:60%;background:inherit;background-position:bottom;transform:scaleY(-1);pointer-events:none;border-radius:3px}
+.vf.front .vr{position:absolute;left:0;right:0;top:calc(100% + 3px);height:45%;background:inherit;background-position:bottom;transform:scaleY(-1);pointer-events:none;border-radius:3px}
 .vf.front .vr::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(var(--bgc),.7),rgba(var(--bgc),1) 75%)}
-.vf.front i{position:absolute;left:0;right:0;top:0;bottom:-63%;border-radius:3px;background:var(--bg);opacity:0;will-change:opacity}
+.vf.front i{position:absolute;left:0;right:0;top:0;bottom:-48%;border-radius:3px;background:var(--bg);opacity:0;will-change:opacity}
 .vf.back{transform:rotateY(180deg);background:var(--card);box-shadow:0 14px 26px rgba(var(--shc),.22);padding:14px;display:flex;flex-direction:column;gap:6px;overflow:hidden;text-align:left}
 .vf.back b{font-family:"Inter Tight",Inter,sans-serif;font-size:16px;line-height:1.15}
 .vf.back small{font-size:11px;color:var(--acct)}
@@ -116,21 +120,21 @@ h1{margin:0;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em
 .scrub .bub{position:absolute;bottom:36px;left:0;transform:translateX(-50%);padding:6px 14px;border-radius:12px;background:var(--amber);color:var(--dark);font-family:"Inter Tight",Inter,sans-serif;font-size:22px;font-weight:700;opacity:0;transition:opacity .15s;pointer-events:none;white-space:nowrap}
 .scrub.active .bub{opacity:1}
 /* Frise des années */
-.tdecs{display:flex;gap:6px;overflow-x:auto;padding:2px 16px 10px;scrollbar-width:none}
+.tdecs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 4px;flex:none;scrollbar-width:none}
 .tdecs::-webkit-scrollbar{display:none}
-.tl{scroll-behavior:auto;overscroll-behavior-x:contain;display:flex;align-items:flex-end;gap:12px;overflow-x:auto;overflow-y:hidden;padding:16px 24px 0;height:410px;flex:none;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:none}
+.tl{scroll-behavior:auto;overscroll-behavior-x:contain;display:flex;align-items:flex-end;gap:12px;overflow-x:auto;overflow-y:hidden;padding:12px 20px 0;flex:none;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .tl::-webkit-scrollbar{display:none}
-.tcol{flex:none;width:64px;display:flex;flex-direction:column;align-items:center;gap:8px;content-visibility:auto;contain-intrinsic-size:64px 330px}
-.tpile{position:relative;width:64px}
-.tpile{filter:drop-shadow(0 3px 6px rgba(var(--shc),.16))}
-.tcov{position:absolute;left:0;width:64px;height:64px;padding:0;border:0;border-radius:2px;overflow:hidden;background:var(--ph);box-shadow:inset 0 -1px 0 rgba(var(--shc),.25);backface-visibility:hidden}
+.tcol{flex:none;width:var(--tc);display:flex;flex-direction:column;align-items:center;gap:6px;content-visibility:auto;contain-intrinsic-size:var(--tc) var(--th)}
+.tpile{position:relative;width:var(--tc)}
+.tcov{position:absolute;left:0;width:var(--tc);height:var(--tc);padding:0;border:0;border-radius:2px;overflow:hidden;background:var(--ph);box-shadow:0 -1px 0 rgba(var(--shc),.35)}
+.tcov:last-child{box-shadow:0 6px 14px rgba(var(--shc),.3)}
 .tcov img{width:100%;height:100%;object-fit:cover;display:block}
 .tcov .ph{font-size:0}
-.tyear{font-family:"Inter Tight",Inter,sans-serif;font-size:15px;display:flex;flex-direction:column;align-items:center;border-top:2px solid var(--amber2);width:100%;padding:6px 0 14px}
+.tyear{font-family:"Inter Tight",Inter,sans-serif;font-size:15px;display:flex;flex-direction:column;align-items:center;border-top:2px solid var(--amber2);width:100%;padding:5px 0 8px}
 .tyear small{font-family:Inter,sans-serif;font-size:10px;color:var(--mute)}
-.tdec{flex:none;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6px 48px 10px;border-left:1px solid rgba(var(--tint),.14)}
-.tdec span{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.03em;font-size:56px;line-height:1;color:var(--acct)}
-.tdec small{font-size:11px;color:var(--mute);white-space:nowrap}
+.tdec{flex:none;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;padding:0 2px 40px 10px;border-left:1px solid rgba(var(--tint),.14)}
+.tdec span{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.03em;font-size:38px;line-height:1;color:var(--acct)}
+.tdec small{font-size:10px;color:var(--mute);white-space:nowrap}
 /* Feuille disque */
 #sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);-webkit-overflow-scrolling:touch}
 #sheet.open{transform:none}
@@ -642,19 +646,21 @@ function animateObj(o, drawFn) {
   o.raf = requestAnimationFrame(step);
 }
 const jitter = (id) => ((hash(id) % 100) / 100 - 0.5) * 2.4;
-function infoHtml(it, c, n) {
+function setInfo(it) {
   const d = S.details[it.id] || {};
-  const src = it.thumb || it.cover;
-  return (src ? '<img src="' + esc(src) + '" alt="" decoding="async">' : '<span class="ph2" style="background:' + colorOf(it.artist + it.title) + '"></span>') +
-    '<div class="tx"><span class="t">' + esc(it.title) + '</span><span class="a">' + esc(it.artist) + '</span><span class="m">' + esc([yearOf(it) || '', it.label, d.country].filter(Boolean).join(' · ')) + '</span></div>' +
-    '<button class="go" data-open="' + it.id + '" aria-label="Ouvrir la fiche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
+  const img = $('#vti');
+  img.src = it.cover || it.thumb || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+  img.style.background = it.cover || it.thumb ? '' : colorOf(it.artist + it.title);
+  $('#vtt').textContent = it.title;
+  $('#vta').textContent = it.artist;
+  $('#vtm').textContent = [yearOf(it) || '', it.label, d.country].filter(Boolean).join(' · ');
+  $('#vtgo').dataset.open = it.id;
 }
 
 /* ---------- Vitrine (pochettes en défilé) ---------- */
-// Défilement natif de l'iPhone (élan et calage gérés par le système) ;
-// le script ne fait qu'orienter les pochettes visibles selon leur distance au centre.
-const VS = 30; // pas entre deux pochettes, en px
-const V = { sc: null, list: [], nodes: new Map(), lastC: -1, raf: 0, th: null, tw: 0, info: null, pre: new Set() };
+// Le défilement natif de l'iPhone sert de « rail » invisible (élan et calage du système, un cran = V.step px de doigt).
+// Les pochettes sont dans un calque séparé : le script les place d'après la position du rail, sans jamais toucher à la mise en page.
+const V = { sc: null, layer: null, list: [], nodes: new Map(), lastC: -1, raf: 0, th: null, tw: 0, pre: new Set(), cw: 200, step: 64, scrubI: -1, count: null };
 function groupKey(it) {
   if (S.sort === 'year') return String(yearOf(it) || '?');
   if (S.sort === 'added') { const d = new Date(it.added); return isNaN(d) ? '?' : d.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' }); }
@@ -662,30 +668,48 @@ function groupKey(it) {
   const ch = t.charAt(0).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   return /[A-Z]/.test(ch) ? ch : '#';
 }
+// Position horizontale d'une pochette à la distance d du centre : grand écart autour du centre, pochettes serrées sur les côtés.
+function vX(d) {
+  const a = Math.abs(d), s = d < 0 ? -1 : 1, cg = V.cw * 0.54, side = V.cw * 0.062;
+  return s * (a <= 1 ? a * cg : cg + (a - 1) * side);
+}
 function renderVitrine(v, items) {
   V.list = items; V.nodes = new Map(); V.lastC = -1; V.pre = new Set(); V.scrubI = -1;
+  // Taille des pochettes selon la place disponible (largeur et hauteur d'écran).
+  const avail = $('#main').getBoundingClientRect().bottom - v.getBoundingClientRect().top;
+  V.cw = Math.round(clamp(Math.min(window.innerWidth * 0.58, (avail - 175) / 1.5), 150, 320));
+  V.step = Math.round(V.cw * 0.32);
+  const H = Math.round(V.cw * 1.42 + 22);
   let slots = '';
-  for (let i = 0; i < items.length; i++) slots += '<div class="vs" data-i="' + i + '"></div>';
-  v.innerHTML = '<div class="vtstage"><div class="vfloor"></div><div class="vtscroll" id="vts">' + slots + '</div></div>' +
-    '<div class="flowinfo" id="vtinfo"></div>' +
+  for (let i = 0; i < items.length; i++) slots += '<div class="vs"></div>';
+  v.innerHTML = '<div class="vtwrap"><div class="vtstage" style="height:' + H + 'px;--cw:' + V.cw + 'px;--st:' + V.step + 'px"><div class="vtscroll" id="vts">' + slots + '</div><div class="vlayer" id="vtl"></div><div class="vfloor"></div></div>' +
+    '<div class="flowinfo"><img id="vti" alt="" decoding="async"><div class="tx"><span class="t" id="vtt"></span><span class="a" id="vta"></span><span class="m" id="vtm"></span></div>' +
+    '<button class="go" id="vtgo" aria-label="Ouvrir la fiche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
     '<div class="scrub" id="vtscrub" aria-label="Parcourir rapidement"><div class="tr"></div><div class="th" id="vtth"></div><div class="bub" id="vtbub"></div></div>' +
-    '<div class="hint" style="text-align:center;padding:4px 0 16px"><span id="vtcount"></span> · touche la pochette du milieu pour la retourner</div>';
+    '<div class="hint" style="text-align:center;padding:2px 0 8px"><span id="vtcount"></span> · touche la pochette du milieu pour la retourner</div></div>';
   const sc = V.sc = $('#vts');
-  V.th = $('#vtth'); V.info = $('#vtinfo'); V.count = $('#vtcount'); V.tw = $('#vtscrub').clientWidth;
-  sc.scrollLeft = clamp(Math.round(S.pos), 0, items.length - 1) * VS;
+  V.layer = $('#vtl'); V.th = $('#vtth'); V.count = $('#vtcount'); V.tw = $('#vtscrub').clientWidth;
+  sc.scrollLeft = clamp(Math.round(S.pos), 0, items.length - 1) * V.step;
   sc.addEventListener('scroll', () => { if (!V.raf) V.raf = requestAnimationFrame(() => { V.raf = 0; drawVitrine(); }); }, { passive: true });
+  // Toucher une pochette : on retrouve laquelle d'après la position du doigt.
   sc.addEventListener('click', (e) => {
-    if (e.target.closest('a, button')) return; // boutons du dos de pochette
-    const slot = e.target.closest('.vs');
-    if (!slot) return;
-    const i = Number(slot.dataset.i), c = Math.round(sc.scrollLeft / VS);
-    if (i === c) flipCover(i); else sc.scrollTo({ left: i * VS, behavior: 'smooth' });
+    const r = sc.getBoundingClientRect(), ox = e.clientX - (r.left + r.width / 2), n = V.list.length;
+    const pos = sc.scrollLeft / V.step, c = clamp(Math.round(pos), 0, n - 1);
+    let i = c;
+    if (Math.abs(ox) > V.cw / 2) {
+      const s = ox < 0 ? -1 : 1;
+      i = c + s;
+      while (i > 0 && i < n - 1 && Math.abs(ox) > Math.abs(vX(i - pos)) + V.cw * 0.13) i += s;
+    }
+    i = clamp(i, 0, n - 1);
+    if (i === c) flipCover(i); else sc.scrollTo({ left: i * V.step, behavior: 'smooth' });
   });
+  V.layer.addEventListener('click', (e) => { if (!e.target.closest('a, button')) flipCover(V.lastC); });
   const bar = $('#vtscrub'), bub = $('#vtbub');
   const scrubTo = (e) => {
     const r = bar.getBoundingClientRect(), f = clamp((e.clientX - r.left) / r.width, 0, 1);
     const i = Math.round(f * (items.length - 1));
-    if (i !== V.scrubI) { V.scrubI = i; sc.scrollLeft = i * VS; bub.textContent = groupKey(items[i]); }
+    if (i !== V.scrubI) { V.scrubI = i; sc.scrollLeft = i * V.step; bub.textContent = groupKey(items[i]); }
     bub.style.left = (f * 100) + '%';
   };
   bar.onpointerdown = (e) => { try { bar.setPointerCapture(e.pointerId); } catch (_) {} bar.classList.add('active'); scrubTo(e); };
@@ -698,7 +722,7 @@ function makeCover(it) {
   n.className = 'vc';
   const bg = it.cover ? 'background-image:url(&quot;' + esc(it.cover) + '&quot;)' : 'background:' + colorOf(it.artist + it.title);
   n.innerHTML = '<div class="vflip"><div class="vf front" style="' + bg + '"><b class="vr"></b><i></i></div><div class="vf back"></div></div>';
-  n._sh = n.querySelector('i'); n._tf = ''; n._o = '';
+  n._sh = n.querySelector('i'); n._tf = ''; n._o = ''; n._z = '';
   return n;
 }
 function backHtml(it) {
@@ -721,7 +745,7 @@ async function flipCover(i) {
 }
 // Précharge et décode les pochettes autour de la position, pour qu'aucune n'apparaisse en retard pendant l'élan.
 function preloadAround(c) {
-  for (let i = Math.max(0, c - 14); i <= Math.min(V.list.length - 1, c + 14); i++) {
+  for (let i = Math.max(0, c - 16); i <= Math.min(V.list.length - 1, c + 16); i++) {
     const u = V.list[i].cover;
     if (!u || V.pre.has(u)) continue;
     V.pre.add(u);
@@ -732,29 +756,28 @@ function preloadAround(c) {
 function drawVitrine() {
   const sc = V.sc, n = V.list.length;
   if (!sc || !n) return;
-  const pos = sc.scrollLeft / VS;
-  const c = clamp(Math.round(pos), 0, n - 1);
-  // Création dans une fenêtre de ±7, suppression seulement au-delà de ±14 : pas de création/suppression en boucle.
+  const pos = clamp(sc.scrollLeft / V.step, 0, n - 1);
+  const c = Math.round(pos);
   for (const [i, el] of V.nodes) if (i < c - 14 || i > c + 14) { el.remove(); V.nodes.delete(i); }
-  for (let i = Math.max(0, c - 7), hi = Math.min(n - 1, c + 7); i <= hi; i++) {
-    if (!V.nodes.has(i)) { const el = makeCover(V.list[i]); sc.children[i].appendChild(el); V.nodes.set(i, el); }
+  for (let i = Math.max(0, c - 9), hi = Math.min(n - 1, c + 9); i <= hi; i++) {
+    if (!V.nodes.has(i)) { const el = makeCover(V.list[i]); V.layer.appendChild(el); V.nodes.set(i, el); }
   }
-  // On n'écrit dans le style que si la valeur change : au-delà d'une pochette du centre, tout est figé.
+  const zd = V.cw * 0.55;
   for (const [i, el] of V.nodes) {
-    const d = i - pos, a = Math.abs(d), k = clamp(d, -1, 1), m = Math.min(a, 1);
-    const tf = 'translate3d(' + (k * 74).toFixed(1) + 'px,0,0) perspective(700px) translateZ(' + (-m * 130).toFixed(1) + 'px) rotateY(' + (-k * 68).toFixed(1) + 'deg)';
+    const d = i - pos, a = Math.abs(d), m = Math.min(a, 1), k = clamp(d, -1, 1);
+    const tf = 'translate3d(' + vX(d).toFixed(1) + 'px,0,0) perspective(800px) translateZ(' + (-m * zd).toFixed(1) + 'px) rotateY(' + (-k * 70).toFixed(1) + 'deg)';
     if (el._tf !== tf) { el._tf = tf; el.style.transform = tf; }
-    const o = Math.min(0.5, a * 0.22).toFixed(2);
+    const o = Math.min(0.5, a * 0.12).toFixed(2);
     if (el._o !== o) { el._o = o; el._sh.style.opacity = o; }
-    const z = String(1000 - Math.min(40, Math.round(a * 4)));
-    if (el._z !== z) { el._z = z; el.parentNode.style.zIndex = z; }
+    const z = String(1000 - Math.round(a * 2));
+    if (el._z !== z) { el._z = z; el.style.zIndex = z; }
   }
-  if (V.th) V.th.style.transform = 'translate3d(' + ((n > 1 ? clamp(pos / (n - 1), 0, 1) : 0.5) * V.tw).toFixed(1) + 'px,0,0)';
+  if (V.th) V.th.style.transform = 'translate3d(' + ((n > 1 ? pos / (n - 1) : 0.5) * V.tw).toFixed(1) + 'px,0,0)';
   if (c !== V.lastC) {
     const prev = V.nodes.get(V.lastC);
     if (prev) prev.classList.remove('flipped');
     V.lastC = c; S.pos = c;
-    V.info.innerHTML = infoHtml(V.list[c], c, n);
+    setInfo(V.list[c]);
     if (V.count) V.count.textContent = (c + 1) + ' / ' + n;
     preloadAround(c);
   }
@@ -770,7 +793,13 @@ function renderFrise(v, items) {
   const decs = [];
   // Même échelle pour toutes les années : la hauteur d'une pile est proportionnelle à son nombre de disques.
   const maxK = Math.max(1, ...[...by.values()].map((a) => a.length));
-  const peek = maxK > 1 ? Math.min(30, (290 - 64) / (maxK - 1)) : 0;
+  // La frise occupe toute la hauteur disponible ; la pile la plus haute la remplit.
+  const avail = $('#main').getBoundingClientRect().bottom - v.getBoundingClientRect().top;
+  const TC = window.innerWidth >= 600 ? 84 : 72;
+  const pend0 = DEMO ? 0 : items.filter((it) => !(S.details[it.id] && S.details[it.id].orig !== undefined)).length;
+  const tlH = Math.round(clamp(avail - 82 - (pend0 ? 36 : 0), 260, 900));
+  const pileMax = tlH - 12 - 50;
+  const peek = maxK > 1 ? Math.min(TC * 0.45, (pileMax - TC) / (maxK - 1)) : 0;
   for (const y of years) {
     const dec = y ? Math.floor(y / 10) * 10 : 'sans';
     if (dec !== lastDec) {
@@ -779,14 +808,14 @@ function renderFrise(v, items) {
     }
     const arr = by.get(y).sort((a, b) => COLL.compare(artistKey(a), artistKey(b)));
     const k = arr.length;
-    html += '<div class="tcol"><div class="tpile" style="height:' + (64 + peek * (k - 1)).toFixed(0) + 'px">' +
-      arr.map((it, j) => '<button class="tcov" data-open="' + it.id + '" aria-label="' + esc(it.artist + ' – ' + it.title) + '" style="bottom:' + (j * peek).toFixed(1) + 'px;z-index:' + j + ';transform:rotate(' + jitter(it.id).toFixed(2) + 'deg)">' + coverHtml(it, true) + '</button>').join('') +
+    html += '<div class="tcol"><div class="tpile" style="height:' + (TC + peek * (k - 1)).toFixed(0) + 'px">' +
+      arr.map((it, j) => '<button class="tcov" data-open="' + it.id + '" aria-label="' + esc(it.artist + ' – ' + it.title) + '" style="bottom:' + (j * peek).toFixed(1) + 'px;z-index:' + j + (j === k - 1 ? '' : ';transform:rotate(' + jitter(it.id).toFixed(2) + 'deg)') + '">' + coverHtml(it, true) + '</button>').join('') +
       '</div><div class="tyear">' + (y || '?') + '<small>' + plural(k, 'disque') + '</small></div></div>';
   }
   const pending = items.filter((it) => !(S.details[it.id] && S.details[it.id].orig !== undefined)).length;
   v.innerHTML = (pending && !DEMO ? '<div class="hint" style="padding:0 16px 8px">Années d’origine : ' + (items.length - pending) + ' / ' + items.length + ' disques vérifiés, les autres sont rangés à leur année de pressage pour l’instant.</div>' : '') + '<div class="tdecs">' + decs.map((d) => '<button class="chip" data-dec="' + d + '">' + (d === 'sans' ? 'Sans date' : d + 's') + '</button>').join('') + '</div>' +
-    '<div class="tl" id="tl">' + html + '<div style="flex:none;width:12px"></div></div>' +
-    '<div class="hint" style="text-align:center;padding:12px 0 16px">Fais défiler les années · touche une pochette pour l’ouvrir</div>';
+    '<div class="tl" id="tl" style="height:' + tlH + 'px;--tc:' + TC + 'px;--th:' + tlH + 'px">' + html + '<div style="flex:none;width:12px"></div></div>' +
+    '<div class="hint" style="text-align:center;padding:6px 0 8px">Fais défiler les années · touche une pochette pour l’ouvrir</div>';
   const tl = $('#tl'), marks = [...tl.querySelectorAll('.tdec')];
   const offs = marks.map((m) => m.offsetLeft), chips = [...document.querySelectorAll('[data-dec]')];
   let curI = -1;
