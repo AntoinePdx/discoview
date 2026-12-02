@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#F3F0EB"/>
+  <g transform="translate(512 512)">
+    <circle r="390" fill="#252324"/>
+    <circle r="160" fill="none" stroke="#F3F0EB" stroke-opacity=".09" stroke-width="3"/><circle r="186" fill="none" stroke="#F3F0EB" stroke-opacity=".09" stroke-width="3"/><circle r="212" fill="none" stroke="#F3F0EB" stroke-opacity=".09" stroke-width="3"/><circle r="238" fill="none" stroke="#F3F0EB" stroke-opacity=".09" stroke-width="3"/><circle r="264" fill="none" stroke="#F3F0EB" stroke-opacity=".09" stroke-width="3"/><circle r="290" fill="none" stroke="#F3F0EB" stroke-opacity=".09" stroke-width="3"/><circle r="316" fill="none" stroke="#F3F0EB" stroke-opacity=".09" stroke-width="3"/><circle r="342" fill="none" stroke="#F3F0EB" stroke-opacity=".09" stroke-width="3"/><circle r="368" fill="none" stroke="#F3F0EB" stroke-opacity=".09" stroke-width="3"/>
+    <path d="M-390 0 A390 390 0 0 1 390 0" fill="none" stroke="#F3F0EB" stroke-opacity=".12" stroke-width="2"/>
+    <circle r="138" fill="#7F4642"/>
+    <circle r="138" fill="none" stroke="#D8C7A8" stroke-opacity=".35" stroke-width="6"/>
+    <circle r="112" fill="none" stroke="#252324" stroke-opacity=".18" stroke-width="16"/>
+    <circle r="54" fill="#252324"/>
+    <circle cx="-40" cy="-46" r="20" fill="#F3F0EB"/>
+  </g>
+</svg>
