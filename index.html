@@ -10,9 +10,9 @@
 <meta name="theme-color" content="#F3F0EB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#252324" media="(prefers-color-scheme: dark)">
 <title>Chez moi · Collection</title>
-<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -103,10 +103,12 @@ h1{margin:0;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em
 .vflip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .vc.flipped .vflip{transform:rotateY(180deg)}
 .vf{position:absolute;inset:0;border-radius:3px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.vf.front{background:var(--ph) center/cover no-repeat;box-shadow:0 14px 26px rgba(var(--shc),.22)}
-.vf.front .vr{position:absolute;left:0;right:0;top:calc(100% + 3px);height:45%;background:inherit;background-position:bottom;transform:scaleY(-1);pointer-events:none;border-radius:3px}
+.vf.front{background:var(--ph);box-shadow:0 12px 22px rgba(var(--shc),.22)}
+.vf.front>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
+.vf.front .vr{position:absolute;left:0;right:0;top:calc(100% + 3px);height:45%;overflow:hidden;transform:scaleY(-1);pointer-events:none;border-radius:3px}
+.vf.front .vr img{position:absolute;left:0;bottom:0;width:100%;height:222%;object-fit:cover;display:block}
 .vf.front .vr::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(var(--bgc),.7),rgba(var(--bgc),1) 75%)}
-.vf.front i{position:absolute;left:0;right:0;top:0;bottom:-48%;border-radius:3px;background:var(--bg);opacity:0;will-change:opacity}
+.vf.front i{position:absolute;left:0;right:0;top:0;bottom:-48%;border-radius:3px;background:var(--bg);opacity:0}
 .vf.back{transform:rotateY(180deg);background:var(--card);box-shadow:0 14px 26px rgba(var(--shc),.22);padding:14px;display:flex;flex-direction:column;gap:6px;overflow:hidden;text-align:left}
 .vf.back b{font-family:"Inter Tight",Inter,sans-serif;font-size:16px;line-height:1.15}
 .vf.back small{font-size:11px;color:var(--acct)}
@@ -121,6 +123,20 @@ h1{margin:0;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em
 .scrub.active .bub{opacity:1}
 /* Frise des années */
 .tdecs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 4px;flex:none;scrollbar-width:none}
+.fv .tdecs{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 16px 8px}
+.fdh{position:sticky;top:44px;z-index:4;display:flex;align-items:baseline;gap:10px;padding:10px 16px 6px;background:var(--bg)}
+.fdh span{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.03em;font-size:30px;line-height:1;color:var(--acct)}
+.fdh small{font-size:12px;color:var(--mute)}
+.fy{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:8px 16px;border-top:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 90px}
+.fyl{display:flex;flex-direction:column;padding-top:2px}
+.fyl b{font-family:"Inter Tight",Inter,sans-serif;font-size:17px;font-weight:600}
+.fyl small{font-size:11px;color:var(--mute);white-space:nowrap}
+.fyl i{display:block;height:3px;border-radius:2px;background:var(--amber);margin-top:6px}
+.fyg{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:3px}
+.ft{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:2px;overflow:hidden;background:var(--ph)}
+.ft img{width:100%;height:100%;object-fit:cover;display:block}
+.ft .ph{position:absolute;inset:0;font-size:0}
+.ft:active{transform:scale(.92)}
 .tdecs::-webkit-scrollbar{display:none}
 .tl{scroll-behavior:auto;overscroll-behavior-x:contain;display:flex;align-items:flex-end;gap:12px;overflow-x:auto;overflow-y:hidden;padding:12px 20px 0;flex:none;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .tl::-webkit-scrollbar{display:none}
@@ -553,6 +569,7 @@ function refreshLive() {
 }
 
 function render() {
+  F.upd = null;
   if (!S.token && S.tab !== 'settings') S.tab = 'settings';
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === S.tab));
   const main = $('#main');
@@ -660,7 +677,7 @@ function setInfo(it) {
 /* ---------- Vitrine (pochettes en défilé) ---------- */
 // Le défilement natif de l'iPhone sert de « rail » invisible (élan et calage du système, un cran = V.step px de doigt).
 // Les pochettes sont dans un calque séparé : le script les place d'après la position du rail, sans jamais toucher à la mise en page.
-const V = { sc: null, layer: null, list: [], nodes: new Map(), lastC: -1, raf: 0, th: null, tw: 0, pre: new Set(), cw: 200, step: 64, scrubI: -1, count: null };
+const V = { sc: null, layer: null, list: [], nodes: new Map(), free: [], lastC: -1, raf: 0, th: null, tw: 0, pre: new Set(), cw: 200, step: 64, scrubI: -1, count: null };
 function groupKey(it) {
   if (S.sort === 'year') return String(yearOf(it) || '?');
   if (S.sort === 'added') { const d = new Date(it.added); return isNaN(d) ? '?' : d.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' }); }
@@ -674,7 +691,7 @@ function vX(d) {
   return s * (a <= 1 ? a * cg : cg + (a - 1) * side);
 }
 function renderVitrine(v, items) {
-  V.list = items; V.nodes = new Map(); V.lastC = -1; V.pre = new Set(); V.scrubI = -1;
+  V.list = items; V.nodes = new Map(); V.free = []; V.lastC = -1; V.pre = new Set(); V.scrubI = -1;
   // Taille des pochettes selon la place disponible (largeur et hauteur d'écran).
   const avail = $('#main').getBoundingClientRect().bottom - v.getBoundingClientRect().top;
   V.cw = Math.round(clamp(Math.min(window.innerWidth * 0.58, (avail - 175) / 1.5), 150, 320));
@@ -717,13 +734,21 @@ function renderVitrine(v, items) {
   bar.onpointerup = bar.onpointercancel = () => bar.classList.remove('active');
   drawVitrine();
 }
-function makeCover(it) {
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+// Une pochette du défilé ; les éléments sont recyclés (jamais recréés pendant l'élan).
+function makeCover() {
   const n = document.createElement('div');
   n.className = 'vc';
-  const bg = it.cover ? 'background-image:url(&quot;' + esc(it.cover) + '&quot;)' : 'background:' + colorOf(it.artist + it.title);
-  n.innerHTML = '<div class="vflip"><div class="vf front" style="' + bg + '"><b class="vr"></b><i></i></div><div class="vf back"></div></div>';
-  n._sh = n.querySelector('i'); n._tf = ''; n._o = ''; n._z = '';
+  n.innerHTML = '<div class="vflip"><div class="vf front"><img alt="" decoding="async" draggable="false"><b class="vr"><img alt="" decoding="async" draggable="false"></b><i></i></div><div class="vf back"></div></div>';
+  n._img = n.querySelectorAll('img'); n._front = n.querySelector('.front'); n._sh = n.querySelector('i');
+  n._tf = ''; n._o = ''; n._z = ''; n._src = null;
   return n;
+}
+function assignCover(n, it) {
+  const src = it.cover || BLANK;
+  if (n._src !== src) { n._src = src; n._img[0].src = src; n._img[1].src = src; }
+  n._front.style.background = it.cover ? '' : colorOf(it.artist + it.title);
+  n.classList.remove('flipped');
 }
 function backHtml(it) {
   const d = S.details[it.id];
@@ -758,16 +783,24 @@ function drawVitrine() {
   if (!sc || !n) return;
   const pos = clamp(sc.scrollLeft / V.step, 0, n - 1);
   const c = Math.round(pos);
-  for (const [i, el] of V.nodes) if (i < c - 14 || i > c + 14) { el.remove(); V.nodes.delete(i); }
-  for (let i = Math.max(0, c - 9), hi = Math.min(n - 1, c + 9); i <= hi; i++) {
-    if (!V.nodes.has(i)) { const el = makeCover(V.list[i]); V.layer.appendChild(el); V.nodes.set(i, el); }
+  const lo = Math.max(0, c - 8), hi = Math.min(n - 1, c + 8);
+  for (const [i, el] of V.nodes) if (i < lo || i > hi) { V.nodes.delete(i); el.style.visibility = 'hidden'; V.free.push(el); }
+  for (let i = lo; i <= hi; i++) {
+    if (V.nodes.has(i)) continue;
+    let el = V.free.pop();
+    if (!el) { el = makeCover(); V.layer.appendChild(el); }
+    assignCover(el, V.list[i]);
+    el.style.visibility = '';
+    el._tf = el._o = el._z = '';
+    V.nodes.set(i, el);
   }
+  // On n'écrit que ce qui change : au-delà d'une pochette du centre, seule la translation bouge.
   const zd = V.cw * 0.55;
   for (const [i, el] of V.nodes) {
     const d = i - pos, a = Math.abs(d), m = Math.min(a, 1), k = clamp(d, -1, 1);
     const tf = 'translate3d(' + vX(d).toFixed(1) + 'px,0,0) perspective(800px) translateZ(' + (-m * zd).toFixed(1) + 'px) rotateY(' + (-k * 70).toFixed(1) + 'deg)';
     if (el._tf !== tf) { el._tf = tf; el.style.transform = tf; }
-    const o = Math.min(0.5, a * 0.12).toFixed(2);
+    const o = (m * 0.32).toFixed(2);
     if (el._o !== o) { el._o = o; el._sh.style.opacity = o; }
     const z = String(1000 - Math.round(a * 2));
     if (el._z !== z) { el._z = z; el.style.zIndex = z; }
@@ -789,6 +822,8 @@ function renderFrise(v, items) {
   const by = new Map();
   for (const it of items) { const y = yearOf(it); if (!by.has(y)) by.set(y, []); by.get(y).push(it); }
   const years = [...by.keys()].sort((a, b) => (a || 9999) - (b || 9999));
+  F.upd = null;
+  if (window.innerWidth < 700) return renderFriseV(v, items, by, years);
   let html = '', lastDec = null;
   const decs = [];
   // Même échelle pour toutes les années : la hauteur d'une pile est proportionnelle à son nombre de disques.
@@ -831,6 +866,45 @@ function renderFrise(v, items) {
   tl.addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; upd(); }); }, { passive: true });
   upd();
 }
+
+// Frise verticale (téléphone en portrait) : une ligne par année, toutes les pochettes en mosaïque.
+const F = { upd: null };
+function renderFriseV(v, items, by, years) {
+  const maxK = Math.max(1, ...[...by.values()].map((a) => a.length));
+  const decs = [];
+  let html = '', cur = null, buf = '', n = 0;
+  const flush = () => {
+    if (cur === null) return;
+    html += '<section class="fdecv" id="dec-' + cur + '"><div class="fdh"><span>' + (cur === 'sans' ? '?' : '’' + String(cur).slice(2)) + '</span><small>' + (cur === 'sans' ? 'sans date' : 'années ' + cur) + ' · ' + plural(n, 'disque') + '</small></div>' + buf + '</section>';
+  };
+  for (const y of years) {
+    const dec = y ? Math.floor(y / 10) * 10 : 'sans';
+    if (dec !== cur) { flush(); cur = dec; decs.push(dec); buf = ''; n = 0; }
+    const arr = by.get(y).sort((a, b) => COLL.compare(artistKey(a), artistKey(b)));
+    n += arr.length;
+    buf += '<div class="fy"><div class="fyl"><b>' + (y || '?') + '</b><small>' + plural(arr.length, 'disque') + '</small><i style="width:' + Math.max(8, arr.length / maxK * 100).toFixed(0) + '%"></i></div><div class="fyg">' +
+      arr.map((it) => '<button class="ft" data-open="' + it.id + '" aria-label="' + esc(it.artist + ' – ' + it.title) + '">' + coverHtml(it, true) + '</button>').join('') + '</div></div>';
+  }
+  flush();
+  const pending = DEMO ? 0 : items.filter((it) => !(S.details[it.id] && S.details[it.id].orig !== undefined)).length;
+  v.innerHTML = '<div class="fv">' + (pending ? '<div class="hint" style="padding:0 16px 6px">Années d’origine : ' + (items.length - pending) + ' / ' + items.length + ' vérifiées, les autres sont à leur année de pressage pour l’instant.</div>' : '') +
+    '<div class="tdecs">' + decs.map((d) => '<button class="chip" data-dec="' + d + '">' + (d === 'sans' ? 'Sans date' : d + 's') + '</button>').join('') + '</div>' + html + '<div style="height:24px"></div></div>';
+  const main = $('#main'), secs = [...v.querySelectorAll('.fdecv')], chips = [...v.querySelectorAll('[data-dec]')], bar = v.querySelector('.tdecs');
+  let curI = -1;
+  F.upd = () => {
+    const lim = main.getBoundingClientRect().top + 120;
+    let i = 0;
+    while (i + 1 < secs.length && secs[i + 1].getBoundingClientRect().top < lim) i++;
+    if (i === curI) return;
+    curI = i;
+    chips.forEach((b, k) => b.classList.toggle('on', k === i));
+    const ch = chips[i];
+    if (ch) bar.scrollTo({ left: ch.offsetLeft - 16, behavior: 'smooth' });
+  };
+  F.upd();
+}
+let fTick = 0;
+document.getElementById('main').addEventListener('scroll', () => { if (F.upd && !fTick) fTick = requestAnimationFrame(() => { fTick = 0; if (F.upd) F.upd(); }); }, { passive: true });
 
 /* ---------- Fiche disque ---------- */
 async function openSheet(id) {
@@ -1007,7 +1081,11 @@ document.addEventListener('click', (e) => {
   else if (ds.open) openSheet(Number(ds.open));
   else if (ds.folder !== undefined) { S.folder = Number(ds.folder); S.pos = 0; render(); }
   else if (ds.family !== undefined) { S.filter = ds.family ? { type: 'family', value: ds.family } : null; S.pos = 0; render(); }
-  else if (ds.dec) { const m = document.getElementById('dec-' + ds.dec); if (m) $('#tl').scrollTo({ left: m.offsetLeft - 16, behavior: 'smooth' }); }
+  else if (ds.dec) {
+    const m = document.getElementById('dec-' + ds.dec), tl = $('#tl');
+    if (m && tl) tl.scrollTo({ left: m.offsetLeft - 16, behavior: 'smooth' });
+    else if (m) { const main = $('#main'), bar = document.querySelector('.fv .tdecs'); main.scrollTo({ top: main.scrollTop + m.getBoundingClientRect().top - main.getBoundingClientRect().top - (bar ? bar.offsetHeight : 0) + 1, behavior: 'smooth' }); }
+  }
   else if ('clearfilter' in ds) { S.filter = null; render(); }
   else if (ds.ftype === 'folder') { S.folder = Number(ds.fval); S.filter = null; S.tab = 'collection'; S.pos = 0; closeSheet(); render(); }
   else if (ds.ftype) { S.filter = { type: ds.ftype, value: ds.fval }; S.tab = 'collection'; S.pos = 0; closeSheet(); render(); }
