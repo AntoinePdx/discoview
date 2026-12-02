@@ -52,6 +52,9 @@ h1{margin:0;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em
 .tools input{flex:1}
 .tools select{max-width:42%;appearance:none;-webkit-appearance:none;padding-right:10px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.chipbar{flex:none;padding:0 16px 8px;background:var(--bg)}
+.chipbar.stick{position:sticky;top:0;z-index:6;padding-top:8px;margin-top:-8px}
+.chipbar.stick.stuck{box-shadow:0 8px 12px -10px rgba(var(--shc),.5)}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;height:30px;padding:0 12px;border-radius:15px;border:1px solid rgba(var(--tint),.25);background:transparent;color:var(--ink);font-size:13px;white-space:nowrap}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
@@ -598,7 +601,7 @@ function viewCollection() {
   if (uf.length) {
     const unc = S.folders.find((x) => x.id === 1);
     const fc = (id, name, n) => '<button class="chip' + (S.folder === id ? ' on' : '') + '" data-folder="' + id + '">' + esc(name) + (n != null ? ' <small>' + n + '</small>' : '') + '</button>';
-    chips += fc(0, 'Tous') + uf.map((x) => fc(x.id, x.name, x.count)).join('') + (unc && unc.count ? fc(1, 'Non classés', unc.count) : '');
+    chips += fc(0, 'Tous') + uf.slice().sort((a, b) => b.count - a.count || COLL.compare(a.name, b.name)).map((x) => fc(x.id, x.name, x.count)).join('') + (unc && unc.count ? fc(1, 'Non classés', unc.count) : '');
   } else {
     const isFam = f && f.type === 'family';
     chips += '<button class="chip' + (!isFam ? ' on' : '') + '" data-family="">Tous</button>' +
@@ -611,7 +614,7 @@ function viewCollection() {
     '<div class="modes"><div class="seg seg3" role="group" aria-label="Mode d’affichage">' + views.map(([k, l]) => '<button data-view="' + k + '" class="' + (S.view === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
     (S.view === 'mur' ? sizesHtml() : '') + '</div>' +
     '<div class="tools"><input id="q" type="search" enterkeyhint="search" placeholder="Disque, artiste, label…" value="' + esc(S.q) + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">' + (S.view === 'frise' ? '' : sortSel) + '</div>' +
-    '<div class="chips">' + chips + '</div>') + '<section id="view" style="flex:1;display:flex;flex-direction:column"></section>';
+    '') + '<div class="chipbar' + (S.view === 'mur' ? ' stick' : '') + '"><div class="chips">' + chips + '</div></div>' + '<section id="view" style="flex:1;display:flex;flex-direction:column"></section>';
 }
 
 function sizesHtml() {
@@ -928,6 +931,10 @@ function renderFriseV(v, items, by, years) {
   };
   F.upd();
 }
+document.getElementById('main').addEventListener('scroll', () => {
+  const cb = document.querySelector('.chipbar.stick');
+  if (cb) cb.classList.toggle('stuck', cb.getBoundingClientRect().top <= document.getElementById('main').getBoundingClientRect().top + 0.5 && document.getElementById('main').scrollTop > 0);
+}, { passive: true });
 let fTick = 0;
 document.getElementById('main').addEventListener('scroll', () => { if (F.upd && !fTick) fTick = requestAnimationFrame(() => { fTick = 0; if (F.upd) F.upd(); }); }, { passive: true });
 
