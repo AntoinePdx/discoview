@@ -96,11 +96,13 @@ h1{margin:0;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em
 /* Vitrine */
 .vtwrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:4px}
 .vtstage{position:relative;flex:none;overflow:hidden}
-.vtscroll{position:absolute;inset:0;z-index:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.vtscroll{position:absolute;inset:0;z-index:1;display:block;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .vtscroll::-webkit-scrollbar{display:none}
 .vs{flex:none;width:var(--st);height:100%;scroll-snap-align:center}
-.vpad{flex:none;width:calc(50% - var(--st) / 2)}
-.vlayer{position:sticky;left:0;flex:none;width:100%;height:100%;margin-right:-100%;z-index:2;pointer-events:none}
+/* Piste aussi longue que toute la collection : Safari ne laisse un élément « sticky » coller qu'à l'intérieur de son parent. */
+.vtrack{display:flex;width:max-content;height:100%}
+.vpad{flex:none;width:calc(var(--vw) / 2 - var(--st) / 2)}
+.vlayer{position:sticky;left:0;flex:none;width:var(--vw);height:100%;margin-right:calc(-1 * var(--vw));z-index:2;pointer-events:none}
 .vsda .vc{animation:vtc linear both;animation-timeline:scroll(nearest inline);animation-range:var(--r0) var(--r1)}
 .vsda .vc .front i{animation:vts linear both;animation-timeline:scroll(nearest inline);animation-range:var(--r0) var(--r1)}
 .vfloor{position:absolute;left:0;right:0;top:calc(20px + var(--cw));bottom:0;z-index:3;background:linear-gradient(to bottom,rgba(var(--bgc),0),rgba(var(--bgc),.75));pointer-events:none}
@@ -725,7 +727,7 @@ function renderVitrine(v, items) {
   for (let i = 0; i < items.length; i++) slots += '<div class="vs"></div>';
   V.sda = SDA;
   vKeyframes();
-  v.innerHTML = '<div class="vtwrap"><div class="vtstage' + (V.sda ? ' vsda' : '') + '" style="height:' + H + 'px;--cw:' + V.cw + 'px;--st:' + V.step + 'px"><div class="vtscroll" id="vts"><div class="vlayer" id="vtl"></div><div class="vpad"></div>' + slots + '<div class="vpad"></div></div><div class="vfloor"></div></div>' +
+  v.innerHTML = '<div class="vtwrap"><div class="vtstage' + (V.sda ? ' vsda' : '') + '" style="height:' + H + 'px;--cw:' + V.cw + 'px;--st:' + V.step + 'px;--vw:' + v.clientWidth + 'px"><div class="vtscroll" id="vts"><div class="vtrack"><div class="vlayer" id="vtl"></div><div class="vpad"></div>' + slots + '<div class="vpad"></div></div></div><div class="vfloor"></div></div>' +
     '<div class="flowinfo"><img id="vti" alt="" decoding="async"><div class="tx"><span class="t" id="vtt"></span><span class="a" id="vta"></span><span class="m" id="vtm"></span></div>' +
     '<button class="go" id="vtgo" aria-label="Ouvrir la fiche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
     '<div class="scrub" id="vtscrub" aria-label="Parcourir rapidement"><div class="tr"></div><div class="th" id="vtth"></div><div class="bub" id="vtbub"></div></div>' +
@@ -843,7 +845,7 @@ function drawVitrine() {
     preloadAround(c);
   }
 }
-window.addEventListener('resize', () => { const b = $('#vtscrub'); if (b) { V.tw = b.clientWidth; drawVitrine(); } });
+window.addEventListener('resize', () => { const b = $('#vtscrub'); if (b) { V.tw = b.clientWidth; const st = document.querySelector('.vtstage'); if (st) st.style.setProperty('--vw', st.clientWidth + 'px'); drawVitrine(); } });
 
 /* ---------- Frise des années ---------- */
 function renderFrise(v, items) {
