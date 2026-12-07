@@ -539,6 +539,7 @@ function filtered() {
       if (f.type === 'decade' && decade(yearOf(it)) !== f.value) return false;
       if (f.type === 'country' && (S.details[it.id] || {}).country !== f.value) return false;
       if (f.type === 'family' && family(it) !== f.value) return false;
+      if (f.type === 'nolabel') { const lf = labFolder(); if (!lf || it.folder !== lf.id || labRaw(it)) return false; }
     }
     if (q && !(it.title + ' ' + it.artist + ' ' + it.label).toLowerCase().includes(q)) return false;
     return true;
@@ -648,10 +649,12 @@ function header(kicker, title, extra) {
 function viewCollection() {
   const f = S.filter, uf = userFolders();
   let chips = '';
-  if (f && f.type !== 'family') chips += '<button class="chip on" data-clearfilter>' + esc(f.value) + ' ×</button>';
+  if (f && f.type !== 'family' && f.type !== 'nolabel') chips += '<button class="chip on" data-clearfilter>' + esc(f.value) + ' ×</button>';
   if (uf.length) {
     const unc = S.folders.find((x) => x.id === 1);
-    const fc = (id, name, n) => '<button class="chip' + (S.folder === id ? ' on' : '') + '" data-folder="' + id + '">' + esc(name) + (n != null ? ' <small>' + n + '</small>' : '') + '</button>';
+    const fc = (id, name, n) => '<button class="chip' + (S.folder === id && !(f && f.type === 'nolabel') ? ' on' : '') + '" data-folder="' + id + '">' + esc(name) + (n != null ? ' <small>' + n + '</small>' : '') + '</button>';
+    const lf = L.field && labFolder();
+    if (lf) { const n = labItems().filter((it) => !labRaw(it)).length; chips += '<button class="chip' + (f && f.type === 'nolabel' ? ' on' : '') + '" data-nolabel>Sans étiquette <small>' + n + '</small></button>'; }
     chips += fc(0, 'Tous') + uf.slice().sort((a, b) => b.count - a.count || COLL.compare(a.name, b.name)).map((x) => fc(x.id, x.name, x.count)).join('') + (unc && unc.count ? fc(1, 'Non classés', unc.count) : '');
   } else {
     const isFam = f && f.type === 'family';
@@ -1040,6 +1043,7 @@ function sheetHtml(id) {
     '<div class="tags">' + it.genres.concat(it.styles).filter((x, i, a) => a.indexOf(x) === i).map((s) => '<button class="tag" data-ftype="style" data-fval="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div>' +
     '<div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/search/' + q + '">Spotify</a>' +
     '<a class="btn ghost" target="_blank" rel="noopener" href="' + esc(yt) + '">' + 'YouTube' + '</a></div>' +
+    (L.field && labFolder() && it.folder === labFolder().id ? '<button class="btn ghost" data-labedit="' + it.iid + '">' + ({ todo: 'Créer l’étiquette', print: 'Étiquette à imprimer · modifier', done: 'Étiquette faite · voir' })[labState(it)] + '</button>' : '') +
     (d ? '<details><summary>Tracklist · ' + d.tracks.length + ' titres</summary>' + d.tracks.map((t) => '<div class="track"><span class="p">' + esc(t.p) + '</span><span class="t">' + esc(t.t) + '</span><span class="d">' + esc(t.d) + '</span></div>').join('') + '</details>' +
       '<h2>Crédits</h2>' + (credits || '<div class="meta">Aucun crédit renseigné sur Discogs.</div>')
       : '<div class="meta">Chargement de la tracklist et des crédits…</div>') +
@@ -1430,8 +1434,8 @@ async function labSave(kind) {
   try {
     await writeLabel(it, value);
     closeSheet();
-    if (S.tab !== 'labels') { S.tab = 'labels'; }
-    render();
+    const m = $('#main'), st = m.scrollTop;
+    render(); m.scrollTop = st;
   } catch (e) {
     if (err) err.textContent = 'Discogs a refusé l’enregistrement (' + e.message + '). Réessaie dans un instant.';
     document.querySelectorAll('[data-lsave],[data-ldone],[data-lclear]').forEach((b) => { b.disabled = false; });
@@ -1523,6 +1527,7 @@ document.addEventListener('click', (e) => {
   else if (ds.view) { S.view = ds.view; LS.setItem('dc.view', S.view); render(); }
   else if (ds.open) openSheet(Number(ds.open));
   else if (ds.labedit) openLabelEditor(Number(ds.labedit));
+  else if ('nolabel' in ds) { const on = S.filter && S.filter.type === 'nolabel'; S.filter = on ? null : { type: 'nolabel', value: 'Sans étiquette' }; S.folder = 0; S.pos = 0; render(); }
   else if (ds.lseg) { L.seg = ds.lseg; render(); }
   else if ('lfield' in ds) { L.fieldErr = ''; render(); findField(); }
   else if ('limport' in ds) labImport();
@@ -1533,7 +1538,7 @@ document.addEventListener('click', (e) => {
   else if ('ldone' in ds) labSave('done');
   else if ('lclear' in ds) { if (confirm('Supprimer cette étiquette ? Le disque repassera dans « À faire ».')) labSave('clear'); }
   else if ('ladd' in ds && LE) { LE.rows.push({ p: '', t: '', bpm: '', on: true, k: '' }); const sh = $('#sheet'), st = sh.scrollTop; sh.innerHTML = labEditorHtml(); sh.scrollTop = st; labPreview(); const ins = sh.querySelectorAll('.lrw .lp'); if (ins.length) ins[ins.length - 1].focus(); }
-  else if (ds.folder !== undefined) { S.folder = Number(ds.folder); S.pos = 0; render(); }
+  else if (ds.folder !== undefined) { S.folder = Number(ds.folder); if (S.filter && S.filter.type === 'nolabel') S.filter = null; S.pos = 0; render(); }
   else if (ds.family !== undefined) { S.filter = ds.family ? { type: 'family', value: ds.family } : null; S.pos = 0; render(); }
   else if (ds.dec) {
     const m = document.getElementById('dec-' + ds.dec), tl = $('#tl');
@@ -1635,7 +1640,7 @@ try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change
     for (const k in all) S.details[Number(k)] = all[k];
   } catch (e) { S.error = 'Stockage local indisponible : la collection sera rechargée à chaque ouverture.'; }
   render();
-  if (S.token) syncCollection();
+  if (S.token) { await syncCollection(); if (!L.field) findField(); }
 })();
 </script>
 </body>
