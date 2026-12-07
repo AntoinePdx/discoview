@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Arimo:wght@400;700&family=Archivo+Narrow:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F3F0EB;--bg2:#EBE7E0;--card:#FBFAF7;--ink:#252324;--mute:#6E6A66;--amber:#7F4642;--amber2:#67583E;--line:rgba(37,35,36,.12);--dark:#F3F0EB;--acct:#7F4642;--ph:#E2DDD5;--tint:37,35,36;--shc:37,35,36;--bgc:243,240,235;color-scheme:light}
 :root[data-theme=dark]{--bg:#252324;--bg2:#2B2829;--card:#2E2B2C;--ink:#F3F0EB;--mute:#A8A29B;--amber:#7F4642;--amber2:#B5A27F;--line:rgba(243,240,235,.12);--dark:#F3F0EB;--acct:#D8C7A8;--ph:#3A3637;--tint:243,240,235;--shc:0,0,0;--bgc:37,35,36;color-scheme:dark}
@@ -205,8 +205,57 @@ details summary::-webkit-details-marker{display:none}
 .want{height:34px;padding:0 10px;border-radius:10px;border:1px solid rgba(var(--tint),.3);background:none;font-size:12px;white-space:nowrap}
 .field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
 .field input{color:var(--ink)}
+/* Étiquettes */
+.lb{width:50mm;height:32.35mm;padding:1.7mm 2mm 1mm;display:flex;flex-direction:column;background:#fff;color:#0d0d0d;overflow:hidden;font-family:Arimo,Arial,sans-serif;text-align:left;line-height:1.15}
+.lb .la{flex:none;font-weight:700;font-size:11pt;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb .ly{flex:none;font-size:6pt;line-height:1.2;color:#808080;margin-top:.4mm;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.lb .ly b{font-family:"Archivo Narrow","Arial Narrow",sans-serif;font-weight:700}
+.lb .lr{display:block;flex:none;border-top:.25mm solid #0d0d0d;margin:.9mm 0 1mm}
+.lb .lts{flex:1;min-height:0;overflow:hidden}
+.lb .ltr{display:flex;align-items:flex-start;gap:1.5mm}
+.lb .ltn{flex:1;min-width:0;font-family:"Archivo Narrow","Arial Narrow",sans-serif;font-size:9pt;line-height:1.14;overflow-wrap:anywhere}
+.lb .ltn.clamp{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.lb .ltb{flex:none;font-weight:700;font-size:9pt;line-height:1.14;letter-spacing:-.6pt}
+.pg{width:210mm;height:297mm;padding:19mm 5mm 0;display:grid;grid-template-columns:repeat(4,50mm);grid-auto-rows:32.35mm;align-content:start;background:#fff;transform-origin:0 0}
+.pg .cell{border-right:.2mm dashed #9a9a9a;border-bottom:.2mm dashed #9a9a9a;overflow:hidden;cursor:pointer}
+.pg .cell:nth-child(-n+4){border-top:.2mm dashed #9a9a9a}
+.pg .cell:nth-child(4n+1){border-left:.2mm dashed #9a9a9a}
+.pg .cell .lb{width:100%;height:100%}
+.pgw{position:relative;width:100%;aspect-ratio:210/297;overflow:hidden;border-radius:6px;box-shadow:0 6px 18px rgba(var(--shc),.18);background:#fff}
+.pgw .pg{position:absolute;left:0;top:0}
+.labrow img{width:44px;height:44px;border-radius:3px;object-fit:cover;background:var(--ph);flex:none}
+.labrow .n{flex:1}
+.labrow .c{max-width:38%;overflow:hidden;text-overflow:ellipsis}
+.lnote{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:10px}
+.lnote b{font-size:15px}
+.lnote ol{margin:0;padding-left:20px}
+.lprog{font-size:13px;color:var(--acct)}
+.lprev{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -20px;padding:8px 20px 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lprev .lbz{box-shadow:0 6px 16px rgba(var(--shc),.2);border-radius:3px;overflow:hidden}
+.lprev .lbz .lb{transform-origin:0 0}
+.lwarn{font-size:12px;color:var(--acct);min-height:16px;text-align:center}
+.lhead{display:grid;grid-template-columns:1fr 76px;gap:8px}
+.lhead input,.lrw input{height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(var(--tint),.06);padding:0 10px;font-size:16px;min-width:0;width:100%;color:var(--ink)}
+.lhead .full{grid-column:1/-1}
+.lrw{display:grid;grid-template-columns:34px 52px 1fr 64px;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.lrw .ck{display:flex;align-items:center;justify-content:center;height:40px}
+.lrw .ck input{width:22px;height:22px;accent-color:var(--amber);padding:0}
+.lrw:not(.on) .lt{color:var(--mute)}
+.lrw .lp{text-align:center;padding:0 4px}
+.lrw .lb2{text-align:center;padding:0 4px;font-weight:600}
+.lacts{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+#print{display:none}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{height:auto!important;background:#fff!important;overflow:visible!important}
+  #app,#sheet{display:none!important}
+  #print{display:block}
+  #print .pg{transform:none!important;break-after:page;page-break-after:always}
+  #print .pg:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 /* Barre d'onglets */
-#tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--bg);padding-bottom:max(4px,calc(env(safe-area-inset-bottom) - 14px))}
+#tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--bg);padding-bottom:max(4px,calc(env(safe-area-inset-bottom) - 14px))}
 #tabs button{height:48px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;color:var(--mute)}
 #tabs button.on{color:var(--acct)}
 #tabs button:active svg{transform:scale(.88)}
@@ -219,6 +268,7 @@ details summary::-webkit-details-marker{display:none}
   <div id="main"></div>
   <nav id="tabs" aria-label="Navigation">
     <button data-tab="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>Collection</button>
+    <button data-tab="labels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0z"/><circle cx="8" cy="8" r="1.6"/></svg>Étiquettes</button>
     <button data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Stats</button>
     <button data-tab="credits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="M8 7.5l7.5.5M7.5 8.5l2 7M16.5 10l-5 6"/></svg>Crédits</button>
     <button data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Réglages</button>
@@ -331,7 +381,8 @@ function norm(r) {
     format: (b.formats || []).map((f) => [f.name].concat(f.descriptions || []).join(', ')).join(' + '),
     genres: b.genres || [], styles: b.styles || [],
     cover: b.cover_image && !/spacer/.test(b.cover_image) ? b.cover_image : '',
-    thumb: b.thumb && !/spacer/.test(b.thumb) ? b.thumb : ''
+    thumb: b.thumb && !/spacer/.test(b.thumb) ? b.thumb : '',
+    fields: (r.notes || []).reduce((o, n) => { if (n && n.field_id) o[n.field_id] = n.value; return o; }, {})
   };
 }
 
@@ -580,10 +631,11 @@ function render() {
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === S.tab));
   const main = $('#main');
   main.classList.toggle('dark', S.tab === 'collection' && S.view === 'tranches');
-  const html = { collection: viewCollection, stats: viewStats, credits: viewCredits, settings: viewSettings }[S.tab]();
+  const html = { collection: viewCollection, labels: viewLabels, stats: viewStats, credits: viewCredits, settings: viewSettings }[S.tab]();
   main.innerHTML = html;
   main.scrollTop = 0;
   if (S.tab === 'collection') renderView();
+  else if (S.tab === 'labels') afterLabels();
   renderStatus();
 }
 
@@ -958,7 +1010,7 @@ async function openSheet(id) {
     try { await fetchDetail(id); if (S.sheetId === id) { sh.innerHTML = sheetHtml(id); sh.classList.add('open'); } } catch (_) {}
   }
 }
-function closeSheet() { S.sheetId = null; $('#sheet').classList.remove('open'); }
+function closeSheet() { const wasLab = !!LE; LE = null; S.sheetId = null; $('#sheet').classList.remove('open'); if (wasLab && S.tab === 'labels') { const st = $('#main').scrollTop; render(); $('#main').scrollTop = st; } }
 
 function sheetHtml(id) {
   const it = S.items.find((x) => x.id === id);
@@ -1094,6 +1146,356 @@ async function addWant(rid, btn) {
   } catch (e) { btn.disabled = false; btn.textContent = 'Erreur'; }
 }
 
+/* ---------- Étiquettes (dossier Disco/funk) ----------
+   Le contenu de chaque étiquette est enregistré dans un champ perso de la collection Discogs (« Étiquette »),
+   en texte lisible : une ligne par morceau « A1 – Titre · 114 », et « #imprimée » une fois la planche imprimée. */
+const L = { field: (() => { try { return JSON.parse(LS.getItem('dc.lf') || 'null'); } catch (_) { return null; } })(), checking: false, fieldErr: '', seg: 'todo', q: '', busy: false, prog: '', report: null };
+let LE = null; // étiquette en cours d'édition
+const LPP = 32; // étiquettes par page A4 (4 × 8)
+function labFolder() { return S.folders.find((f) => /disco/i.test(f.name) && /funk/i.test(f.name)) || S.folders.find((f) => /disco/i.test(f.name)) || null; }
+function labItems() { const f = labFolder(); return f ? S.items.filter((it) => it.folder === f.id) : []; }
+function demoLabs() { try { return JSON.parse(LS.getItem('dc.demolab') || '{}'); } catch (_) { return {}; } }
+function labRaw(it) {
+  if (!L.field) return '';
+  if (DEMO) return demoLabs()[it.iid] || '';
+  return (it.fields && it.fields[L.field.id]) || '';
+}
+function parseLabel(s) {
+  if (!s || !String(s).trim()) return null;
+  const l = { printed: false, head: null, tracks: [] };
+  for (let line of String(s).split(/\r?\n/)) {
+    line = line.trim();
+    if (!line) continue;
+    if (/^#\s*imprim/i.test(line)) { l.printed = true; continue; }
+    let m = line.match(/^=\s*(.*?)\s*\|\s*(\d{0,4})\s*\|\s*(.*)$/);
+    if (m) { l.head = { artist: m[1], year: Number(m[2]) || 0, title: m[3] }; continue; }
+    m = line.match(/^(\S+)\s+[–-]\s+(.*?)(?:\s+·\s*([\d.,]+))?$/);
+    if (m) l.tracks.push({ p: m[1], t: m[2], bpm: m[3] || '' });
+    else l.tracks.push({ p: '', t: line, bpm: '' });
+  }
+  return l;
+}
+function fmtLabel(l) {
+  const out = [];
+  if (l.head) out.push('= ' + l.head.artist + ' | ' + (l.head.year || '') + ' | ' + l.head.title);
+  l.tracks.forEach((t) => out.push((t.p || '?') + ' – ' + t.t + (t.bpm ? ' · ' + t.bpm : '')));
+  if (l.printed) out.push('#imprimée');
+  return out.join('\n');
+}
+const labOf = (it) => parseLabel(labRaw(it));
+function labState(it) { const l = labOf(it); return !l ? 'todo' : l.printed ? 'done' : 'print'; }
+const byPos = (a, b) => COLL.compare(a.p || 'ZZ', b.p || 'ZZ');
+
+async function findField() {
+  if (DEMO) { L.field = { id: 99, name: 'Étiquette' }; if (S.tab === 'labels') render(); return; }
+  if (L.checking || !S.token) return;
+  L.checking = true; L.fieldErr = '';
+  try {
+    const r = await api('/users/' + encodeURIComponent(S.user) + '/collection/fields');
+    const f = (r.fields || []).find((x) => /^[ée]tiquettes?$/i.test(String(x.name).trim()));
+    if (f) {
+      L.field = { id: f.id, name: f.name, type: f.type };
+      LS.setItem('dc.lf', JSON.stringify(L.field));
+      if (f.type !== 'textarea') L.fieldErr = 'Le champ « ' + f.name + ' » existe mais n’est pas de type « zone de texte » : recrée-le avec ce type.';
+      await syncCollection(); // récupère les valeurs déjà enregistrées
+    } else L.fieldErr = 'Aucun champ « Étiquette » trouvé sur ton compte Discogs.';
+  } catch (e) { L.fieldErr = 'Impossible de lire tes champs Discogs (' + e.message + ').'; }
+  L.checking = false;
+  if (S.tab === 'labels') render();
+}
+
+async function writeLabel(it, value) {
+  if (DEMO) { const m = demoLabs(); if (value) m[it.iid] = value; else delete m[it.iid]; LS.setItem('dc.demolab', JSON.stringify(m)); await sleep(120); return; }
+  await api('/users/' + encodeURIComponent(S.user) + '/collection/folders/' + it.folder + '/releases/' + it.id + '/instances/' + it.iid + '/fields/' + L.field.id, { value }, 'POST');
+  it.fields = Object.assign({}, it.fields, { [L.field.id]: value });
+  DB.set('kv', 'items', S.items);
+}
+// Écritures en série (Discogs limite à ~60 requêtes par minute).
+async function writeMany(jobs, what) {
+  if (L.busy) return 0;
+  L.busy = true;
+  let ok = 0;
+  for (let i = 0; i < jobs.length; i++) {
+    L.prog = what + ' ' + (i + 1) + ' / ' + jobs.length + '…';
+    const p = $('#lprog'); if (p) p.textContent = L.prog;
+    try { await writeLabel(jobs[i][0], jobs[i][1]); ok++; } catch (e) { if (e.message === 'auth') break; }
+    if (!DEMO && i < jobs.length - 1) await sleep(1100);
+  }
+  L.busy = false; L.prog = '';
+  return ok;
+}
+
+let LFONTS = null;
+function labFonts() {
+  if (!LFONTS) LFONTS = Promise.all(['700 11pt Arimo', '6pt Arimo', '700 9pt Arimo', '9pt "Archivo Narrow"', '700 9pt "Archivo Narrow"'].map((f) => document.fonts.load(f).catch(() => null)))
+    .then(() => null, () => null);
+  return Promise.race([LFONTS, sleep(2500)]);
+}
+function labelHtml(it, l) {
+  const h = l.head || {};
+  const year = h.year || yearOf(it), title = h.title || it.title;
+  return '<div class="lb"><div class="la">' + esc(h.artist || it.artist) + '</div><div class="ly">' + (year ? esc(year) + ' - ' : '') + '<b>' + esc(title) + '</b></div><i class="lr"></i><div class="lts">' +
+    l.tracks.slice().sort(byPos).map((t) => '<div class="ltr"><span class="ltn">' + (t.p ? esc(t.p) + ' – ' : '') + esc(t.t) + '</span>' + (t.bpm ? '<b class="ltb">' + esc(t.bpm) + '</b>' : '') + '</div>').join('') + '</div></div>';
+}
+// Titres longs : retour à la ligne s'il reste de la place, sinon coupés avec « … ». Renvoie le nombre de morceaux qui ne tiennent pas.
+function fitLabel(el) {
+  const box = el.querySelector('.lts');
+  const rows = box ? [...box.children] : [];
+  if (!rows.length) return 0;
+  rows.forEach((r) => { r.style.marginTop = ''; const n = r.firstChild; n.classList.remove('clamp'); n.style.webkitLineClamp = ''; });
+  const H = box.clientHeight, lh = parseFloat(getComputedStyle(rows[0].firstChild).lineHeight) || 12;
+  const need = rows.map((r) => Math.max(1, Math.round(r.firstChild.offsetHeight / lh)));
+  const max = Math.floor(H / lh + 0.05);
+  let give = need.slice();
+  if (need.reduce((a, b) => a + b, 0) > max) {
+    give = need.map(() => 1);
+    let extra = max - rows.length;
+    // on déroule en priorité les titres auxquels il manque le moins de lignes : un maximum de titres complets
+    const order = need.map((n, i) => i).filter((i) => need[i] > 1).sort((a, b) => need[a] - need[b]);
+    for (const i of order) { const d = need[i] - 1; if (d <= extra) { give[i] += d; extra -= d; } }
+    for (const i of order) { if (extra <= 0) break; const d = need[i] - give[i]; if (d > 0) { const g = Math.min(d - 1, extra); give[i] += g; extra -= g; } }
+  }
+  rows.forEach((r, i) => { if (give[i] < need[i]) { const n = r.firstChild; n.classList.add('clamp'); n.style.webkitLineClamp = String(give[i]); } });
+  const used = give.reduce((a, b) => a + b, 0) * lh;
+  const gap = rows.length > 1 ? clamp((H - used) / (rows.length - 1), 0, lh * 0.32) : 0;
+  rows.forEach((r, i) => { if (i) r.style.marginTop = gap.toFixed(2) + 'px'; });
+  return Math.max(0, rows.length - max);
+}
+function pagesHtml(list, bare) {
+  let html = '';
+  for (let i = 0; i < list.length; i += LPP) {
+    const pg = '<div class="pg">' + list.slice(i, i + LPP).map((it) => '<div class="cell"' + (bare ? '' : ' data-labedit="' + it.iid + '"') + '>' + labelHtml(it, labOf(it)) + '</div>').join('') + '</div>';
+    html += bare ? pg : '<div class="pgw">' + pg + '</div>';
+  }
+  return html;
+}
+function scalePages() {
+  document.querySelectorAll('.pgw').forEach((w) => { const pg = w.firstChild; pg.style.transform = 'scale(' + (w.clientWidth / pg.offsetWidth) + ')'; });
+}
+async function afterLabels() {
+  if (!document.querySelector('.pg')) return;
+  scalePages();
+  await labFonts();
+  document.querySelectorAll('.pg .lb').forEach(fitLabel);
+}
+
+window.addEventListener('resize', () => { if (S.tab === 'labels') scalePages(); });
+function viewLabels() {
+  const f = labFolder();
+  const head = (extra) => header('Dossier ' + (f ? f.name : 'Disco/funk'), 'Étiquettes', extra);
+  if (!S.items.length) return head() + '<div class="empty">Synchronise d’abord ta collection.</div>';
+  if (!f) return head() + '<div class="empty">Je ne trouve pas de dossier Disco/Funk dans ta collection Discogs.</div>';
+  if (!L.field) {
+    if (!L.checking && !L.fieldErr) setTimeout(findField, 0);
+    return head() + '<div class="pad">' + (L.checking || !L.fieldErr ? '<div class="empty">Recherche du champ « Étiquette » sur Discogs…</div>' :
+      '<div class="lnote"><b>Une seule fois : crée le champ « Étiquette » sur Discogs</b><div>' + esc(L.fieldErr) + ' C’est là que l’app range les morceaux et BPM de chaque étiquette.</div>' +
+      '<ol><li>Sur discogs.com, ouvre ta <b>Collection</b>.</li><li>Va dans les <b>paramètres de la collection</b> (roue dentée), section <b>champs personnalisés</b> (« Custom fields »).</li><li>Ajoute un champ de type <b>zone de texte</b> (« Textarea ») nommé <b>Étiquette</b>, avec 6 lignes.</li></ol>' +
+      '<a class="btn ghost" target="_blank" rel="noopener" href="https://www.discogs.com/user/' + encodeURIComponent(S.user) + '/collection">Ouvrir ma collection Discogs ↗</a>' +
+      '<button class="btn" data-lfield>C’est fait, vérifier</button></div>') + '</div>';
+  }
+  const all = labItems(), by = { todo: [], print: [], done: [] };
+  all.forEach((it) => by[labState(it)].push(it));
+  by.todo.sort(SORTS.added); by.done.sort(SORTS.artist); by.print.sort(SORTS.artist);
+  const seg = '<div class="seg seg3" role="group" aria-label="Étiquettes">' + [['todo', 'À faire'], ['print', 'À imprimer'], ['done', 'Faites']]
+    .map(([k, l]) => '<button data-lseg="' + k + '" class="' + (L.seg === k ? 'on' : '') + '">' + l + ' · ' + by[k].length + '</button>').join('') + '</div>';
+  const prog = '<div class="lprog" id="lprog">' + esc(L.prog) + '</div>';
+  const q = L.q.trim().toLowerCase();
+  const rows = (arr) => arr.filter((it) => !q || (it.artist + ' ' + it.title).toLowerCase().includes(q)).map((it) => {
+    const l = labOf(it);
+    const right = l && l.tracks.length ? l.tracks.slice().sort(byPos).map((t) => t.p).join(' ') : l ? 'sans morceaux' : (yearOf(it) || '');
+    return '<button class="lrow labrow" data-labedit="' + it.iid + '">' + (it.thumb || it.cover ? '<img loading="lazy" decoding="async" src="' + esc(it.thumb || it.cover) + '" alt="">' : '<img alt="">') +
+      '<span class="n"><b>' + esc(it.artist) + '</b><small>' + esc(it.title) + '</small></span><span class="c">' + esc(right) + ' ›</span></button>';
+  }).join('') || '<div class="empty">' + (q ? 'Aucun disque ne correspond.' : L.seg === 'todo' ? 'Tous tes disques ont leur étiquette 🎉' : L.seg === 'print' ? 'Rien à imprimer pour l’instant.' : 'Aucune étiquette faite pour l’instant.') + '</div>';
+  const search = '<div class="tools"><input id="lq" type="search" enterkeyhint="search" placeholder="Artiste, album…" value="' + esc(L.q) + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>';
+  let body = '';
+  if (L.seg === 'print') {
+    const n = by.print.length, p = Math.ceil(n / LPP);
+    body = n ? '<div class="pad"><button class="btn" data-lprint>Imprimer ' + plural(n, 'étiquette') + ' · ' + plural(p, 'page') + ' A4</button>' +
+      '<button class="btn ghost" data-lmark>C’est imprimé : tout passer en « Faites »</button>' + prog +
+      '<div class="meta">Imprime à 100 % (taille réelle), sans « ajuster à la page ». Touche une étiquette pour la modifier.</div>' + pagesHtml(by.print) + '</div>'
+      : '<div class="empty">Rien à imprimer. Crée des étiquettes depuis « À faire ».</div>';
+  } else {
+    let top = '';
+    if (L.seg === 'todo' && !DEMO && LS.getItem('dc.labimp') !== '1' && by.todo.length)
+      top = '<div class="lnote"><b>Tu as déjà 205 étiquettes dans ton ancien fichier</b><div>Je peux retrouver ces disques dans ton dossier et y enregistrer leurs morceaux et BPM, directement en « Faites ». Compte environ 1 seconde par disque.</div><button class="btn" data-limport' + (L.busy ? ' disabled' : '') + '>Importer mes anciennes étiquettes</button>' + prog + '</div>';
+    if (L.report && L.seg !== 'print') top += '<div class="lnote"><b>Import : ' + L.report.ok + ' étiquettes enregistrées</b>' + (L.report.miss.length ? '<div>Pas retrouvés dans le dossier (' + L.report.miss.length + ') :<br>' + L.report.miss.map(esc).join('<br>') + '</div><div>Pour un disque déjà étiqueté qui reste dans « À faire », ouvre-le et touche « Déjà étiquetée ».</div>' : '') + '<button class="btn ghost" data-lreport>OK</button></div>';
+    body = '<div class="pad" style="gap:10px">' + top + (L.prog && !top ? prog : '') + '<div>' + rows(by[L.seg]) + '</div></div>';
+  }
+  return head('<div class="modes">' + seg + '</div>' + (L.seg === 'print' ? '' : search)) + body;
+}
+
+/* Éditeur d'une étiquette */
+function labTrackKey(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+async function openLabelEditor(iid) {
+  const it = S.items.find((x) => x.iid === iid);
+  if (!it) return;
+  const l = labOf(it);
+  LE = { it, state: labState(it), head: { artist: it.artist, year: yearOf(it), title: it.title }, rows: [], loading: !S.details[it.id] || S.details[it.id].orig === undefined };
+  if (l && l.head) LE.head = Object.assign({}, l.head);
+  const build = () => {
+    const d = S.details[it.id];
+    const used = new Set();
+    LE.rows = (d ? d.tracks : []).map((t) => ({ p: t.p, t: t.t, bpm: '', on: false, k: labTrackKey(t.t) }));
+    if (l) l.tracks.forEach((t) => {
+      const k = labTrackKey(t.t);
+      let r = LE.rows.find((x, i) => !used.has(i) && x.k && (x.k === k || (k.length > 4 && (x.k.startsWith(k) || k.startsWith(x.k)))));
+      if (!r) r = LE.rows.find((x, i) => !used.has(i) && x.p === t.p);
+      if (!r) { r = { p: t.p, t: t.t, k }; LE.rows.push(r); }
+      used.add(LE.rows.indexOf(r));
+      Object.assign(r, { p: t.p, t: t.t, bpm: t.bpm, on: true });
+    });
+    if (!l || !l.head) LE.head.year = yearOf(it);
+  };
+  build();
+  S.sheetId = 'lab';
+  const sh = $('#sheet');
+  sh.innerHTML = labEditorHtml();
+  sh.scrollTop = 0;
+  requestAnimationFrame(() => sh.classList.add('open'));
+  labPreview();
+  if (LE.loading && S.token) {
+    try { await ensureDetail(it); } catch (_) {}
+    if (LE && LE.it === it) { LE.loading = false; build(); sh.innerHTML = labEditorHtml(); labPreview(); }
+  }
+}
+async function ensureDetail(it) {
+  let d = S.details[it.id];
+  if (!d) d = await fetchDetail(it.id);
+  if (d && d.orig === undefined && !DEMO) {
+    if (it.master) { try { const m = await api('/masters/' + it.master); d.orig = m.year || 0; } catch (_) { d.orig = 0; } } else d.orig = 0;
+    await DB.set('details', it.id, d);
+  }
+  return d;
+}
+function labCurrent(printed) {
+  const auto = { artist: LE.it.artist, year: yearOf(LE.it), title: LE.it.title };
+  const h = LE.head;
+  const same = h.artist.trim() === auto.artist && Number(h.year || 0) === Number(auto.year || 0) && h.title.trim() === auto.title;
+  return { printed: !!printed, head: same ? null : { artist: h.artist.trim(), year: Number(h.year) || 0, title: h.title.trim() }, tracks: LE.rows.filter((r) => r.on && r.t.trim()).map((r) => ({ p: r.p.trim().toUpperCase(), t: r.t.trim(), bpm: String(r.bpm || '').trim().replace(',', '.') })) };
+}
+function labEditorHtml() {
+  const st = { todo: 'à faire', print: 'à imprimer', done: 'faite' }[LE.state];
+  const hd = LE.head;
+  const rows = LE.rows.map((r, i) => '<div class="lrw' + (r.on ? ' on' : '') + '" data-row="' + i + '"><label class="ck"><input type="checkbox" data-lck="' + i + '"' + (r.on ? ' checked' : '') + ' aria-label="Mettre sur l’étiquette"></label>' +
+    '<input class="lp" data-lf="p" data-i="' + i + '" value="' + esc(r.p) + '" aria-label="Face" autocapitalize="characters" autocomplete="off" spellcheck="false">' +
+    '<input class="lt" data-lf="t" data-i="' + i + '" value="' + esc(r.t) + '" aria-label="Titre" autocomplete="off" spellcheck="false">' +
+    '<input class="lb2" data-lf="bpm" data-i="' + i + '" value="' + esc(r.bpm) + '" placeholder="BPM" inputmode="decimal" aria-label="BPM" autocomplete="off"></div>').join('');
+  return '<div class="sheet-in"><div class="grab" aria-hidden="true"></div>' +
+    '<div class="row" style="align-items:center"><button class="iconbtn" data-close aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+    '<span class="kicker" style="text-transform:none;letter-spacing:0">Étiquette ' + st + '</span></div>' +
+    '<div class="lprev"><div class="lbz" id="lbz"></div><div class="lwarn" id="lwarn"></div></div>' +
+    '<div class="lhead"><input class="full" data-lh="artist" value="' + esc(hd.artist) + '" aria-label="Artiste" autocomplete="off" spellcheck="false">' +
+    '<input data-lh="title" value="' + esc(hd.title) + '" aria-label="Album" autocomplete="off" spellcheck="false"><input data-lh="year" value="' + esc(hd.year || '') + '" inputmode="numeric" aria-label="Année d’origine" placeholder="Année" autocomplete="off"></div>' +
+    '<div class="meta">Année de sortie originale de l’album. Coche les morceaux à mettre sur l’étiquette et note leur BPM ; corrige la face (A2, B1…) si Discogs se trompe.</div>' +
+    (LE.loading ? '<div class="meta">Chargement de la tracklist…</div>' : '') + '<div>' + rows + '</div>' +
+    '<button class="btn ghost" data-ladd>+ Ajouter un morceau</button>' +
+    '<div class="lacts"><button class="btn" data-lsave>' + (LE.state === 'todo' ? 'Créer l’étiquette' : LE.state === 'done' ? 'Enregistrer et réimprimer' : 'Enregistrer') + '</button>' +
+    (LE.state === 'todo' ? '<button class="btn ghost" data-ldone>Déjà étiquetée (rien à imprimer)</button>' : '') +
+    (LE.state === 'print' ? '<button class="btn ghost" data-ldone>Déjà imprimée</button>' : '') +
+    (LE.state !== 'todo' ? '<button class="btn ghost" data-lclear>Supprimer l’étiquette</button>' : '') + '</div>' +
+    '<div class="meta" id="lerr"></div></div>';
+}
+let lpTick = 0;
+function labPreview() {
+  if (lpTick) return;
+  lpTick = requestAnimationFrame(async () => {
+    lpTick = 0;
+    const box = $('#lbz');
+    if (!box || !LE) return;
+    box.innerHTML = labelHtml(LE.it, labCurrent(false));
+    const lb = box.firstChild, k = Math.min(1.75, (Math.min(window.innerWidth, 560) - 40) / lb.offsetWidth);
+    lb.style.transform = 'scale(' + k + ')';
+    box.style.width = lb.offsetWidth * k + 'px'; box.style.height = lb.offsetHeight * k + 'px';
+    await labFonts();
+    if (!LE || !lb.isConnected) return;
+    const over = fitLabel(lb);
+    const w = $('#lwarn');
+    if (w) w.textContent = over ? 'Trop de morceaux : ' + plural(over, 'morceau') + ' ne tien' + (over > 1 ? 'nent' : 't') + ' pas sur l’étiquette.' : '';
+  });
+}
+async function labSave(kind) {
+  if (!LE || L.busy) return;
+  const it = LE.it, err = $('#lerr');
+  let value = '';
+  if (kind === 'save') {
+    const cur = labCurrent(false);
+    if (!cur.tracks.length) { if (err) err.textContent = 'Coche au moins un morceau, ou utilise « Déjà étiquetée ».'; return; }
+    value = fmtLabel(cur);
+  } else if (kind === 'done') {
+    const l = labOf(it);
+    value = fmtLabel(Object.assign(l || { head: null, tracks: [] }, { printed: true }));
+  }
+  document.querySelectorAll('[data-lsave],[data-ldone],[data-lclear]').forEach((b) => { b.disabled = true; });
+  if (err) err.textContent = 'Enregistrement sur Discogs…';
+  try {
+    await writeLabel(it, value);
+    closeSheet();
+    if (S.tab !== 'labels') { S.tab = 'labels'; }
+    render();
+  } catch (e) {
+    if (err) err.textContent = 'Discogs a refusé l’enregistrement (' + e.message + '). Réessaie dans un instant.';
+    document.querySelectorAll('[data-lsave],[data-ldone],[data-lclear]').forEach((b) => { b.disabled = false; });
+  }
+}
+async function labPrint() {
+  const list = labItems().filter((it) => labState(it) === 'print').sort(SORTS.artist);
+  if (!list.length) return;
+  let pr = $('#print');
+  if (!pr) { pr = document.createElement('div'); pr.id = 'print'; document.body.appendChild(pr); }
+  await labFonts();
+  // mêmes réglages de coupe que l'aperçu (calculés sur la mise en page réelle, en mm)
+  pr.innerHTML = pagesHtml(list, true);
+  pr.style.cssText = 'display:block;position:fixed;left:-300mm;top:0';
+  pr.querySelectorAll('.lb').forEach(fitLabel);
+  pr.style.cssText = '';
+  window.print();
+}
+async function labMarkPrinted() {
+  const list = labItems().filter((it) => labState(it) === 'print');
+  if (!list.length || L.busy) return;
+  await writeMany(list.map((it) => [it, fmtLabel(Object.assign(labOf(it), { printed: true }))]), 'Mise à jour');
+  if (S.tab === 'labels') render();
+}
+function nrm(s) {
+  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[’'`.]/g, '').replace(/\(\d+\)/g, '').replace(/[^a-z0-9]+/g, ' ').replace(/^(the|les|le|la) /, '').trim();
+}
+function nearly(a, b) {
+  if (!a || !b) return 0;
+  if (a === b) return 1;
+  if ((a.length > 3 && b.includes(a)) || (b.length > 3 && a.includes(b))) return 0.85;
+  const A = new Set(a.split(' ')), B = new Set(b.split(' '));
+  let n = 0; A.forEach((w) => { if (B.has(w)) n++; });
+  return n / Math.max(A.size, B.size);
+}
+async function labImport() {
+  if (L.busy) return;
+  const btn = document.querySelector('[data-limport]');
+  if (btn) { btn.disabled = true; btn.textContent = 'Lecture de l’ancien fichier…'; }
+  let old;
+  try { old = await (await fetch('etiquettes-import.json', { cache: 'no-store' })).json(); } catch (e) { if (btn) { btn.disabled = false; btn.textContent = 'Fichier introuvable, réessayer'; } return; }
+  const free = labItems().filter((it) => !labRaw(it));
+  const jobs = [], miss = [], taken = new Set();
+  for (const o of old) {
+    const na = nrm(o.a), nt = nrm(o.t);
+    let best = null, bs = 0;
+    for (const it of free) {
+      if (taken.has(it.iid)) continue;
+      const sa = nearly(na, nrm(it.artist));
+      if (sa < 0.5) continue;
+      const s = sa + nearly(nt, nrm(it.title)) * 1.5 + (o.y && o.y === yearOf(it) ? 0.2 : 0);
+      if (s > bs) { bs = s; best = it; }
+    }
+    if (best && bs >= 1.6) {
+      taken.add(best.iid);
+      jobs.push([best, fmtLabel({ printed: true, head: null, tracks: o.r.map((r) => ({ p: r[0], t: r[1], bpm: r[2] })) })]);
+    } else miss.push(o.a + ' – ' + o.t);
+  }
+  const ok = await writeMany(jobs, 'Import');
+  if (ok === jobs.length) LS.setItem('dc.labimp', '1');
+  L.report = { ok, miss };
+  if (S.tab === 'labels') render();
+}
+
 /* ---------- Réglages ---------- */
 function viewSettings() {
   const th = [['auto', 'Auto'], ['light', 'Clair'], ['dark', 'Sombre']];
@@ -1120,6 +1522,17 @@ document.addEventListener('click', (e) => {
   else if (ds.cols) { S.cols = Number(ds.cols); LS.setItem('dc.cols', String(S.cols)); document.querySelectorAll('[data-cols]').forEach((b) => b.classList.toggle('on', b === t)); renderView(); }
   else if (ds.view) { S.view = ds.view; LS.setItem('dc.view', S.view); render(); }
   else if (ds.open) openSheet(Number(ds.open));
+  else if (ds.labedit) openLabelEditor(Number(ds.labedit));
+  else if (ds.lseg) { L.seg = ds.lseg; render(); }
+  else if ('lfield' in ds) { L.fieldErr = ''; render(); findField(); }
+  else if ('limport' in ds) labImport();
+  else if ('lreport' in ds) { L.report = null; render(); }
+  else if ('lprint' in ds) labPrint();
+  else if ('lmark' in ds) labMarkPrinted();
+  else if ('lsave' in ds) labSave('save');
+  else if ('ldone' in ds) labSave('done');
+  else if ('lclear' in ds) { if (confirm('Supprimer cette étiquette ? Le disque repassera dans « À faire ».')) labSave('clear'); }
+  else if ('ladd' in ds && LE) { LE.rows.push({ p: '', t: '', bpm: '', on: true, k: '' }); const sh = $('#sheet'), st = sh.scrollTop; sh.innerHTML = labEditorHtml(); sh.scrollTop = st; labPreview(); const ins = sh.querySelectorAll('.lrw .lp'); if (ins.length) ins[ins.length - 1].focus(); }
   else if (ds.folder !== undefined) { S.folder = Number(ds.folder); S.pos = 0; render(); }
   else if (ds.family !== undefined) { S.filter = ds.family ? { type: 'family', value: ds.family } : null; S.pos = 0; render(); }
   else if (ds.dec) {
@@ -1144,9 +1557,19 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.
 document.addEventListener('input', (e) => {
   if (e.target.id === 'q') { S.q = e.target.value; S.pos = 0; clearTimeout(qTimer); qTimer = setTimeout(renderView, 150); }
   else if (e.target.id === 'pq') { S.pq = e.target.value; $('#plist').innerHTML = peopleList(people()); }
+  else if (e.target.id === 'lq') { L.q = e.target.value; clearTimeout(qTimer); qTimer = setTimeout(() => { const m = $('#main'), st = m.scrollTop, inp = $('#lq'), pos = inp && inp.selectionStart; render(); m.scrollTop = st; const n = $('#lq'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (_) {} } }, 200); }
+  else if (LE && e.target.dataset.lh) { LE.head[e.target.dataset.lh] = e.target.value; labPreview(); }
+  else if (LE && e.target.dataset.lf) {
+    const r = LE.rows[Number(e.target.dataset.i)], f = e.target.dataset.lf;
+    if (!r) return;
+    r[f] = e.target.value;
+    if (f === 'bpm' && e.target.value.trim() && !r.on) { r.on = true; const row = e.target.closest('.lrw'); row.classList.add('on'); row.querySelector('[data-lck]').checked = true; }
+    labPreview();
+  }
 });
 document.addEventListener('change', (e) => {
   if (e.target.id === 'sort') { S.sort = e.target.value; LS.setItem('dc.sort', S.sort); S.pos = 0; renderView(); }
+  else if (LE && e.target.dataset.lck !== undefined) { const r = LE.rows[Number(e.target.dataset.lck)]; if (r) { r.on = e.target.checked; e.target.closest('.lrw').classList.toggle('on', r.on); labPreview(); } }
 });
 document.addEventListener('submit', (e) => {
   if (e.target.id !== 'settings') return;
