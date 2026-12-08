@@ -117,10 +117,16 @@ h1{margin:0;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em
 /* La vraie 3D (recto/verso) n'est activée que pendant un retournement. */
 .vc.f3d .vcv,.vc.f3d .vflip{transform-style:preserve-3d}
 .vc.f3d .vf{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vc:not(.f3d) .vf.back{display:none}
+.vc.f3d .vf.front i{will-change:auto}
+/* Retourné, c'est l'autre bord de la pochette qui est face à nous : il prend la couleur du verso, à mi-rotation. */
+.vsp::before{content:'';position:absolute;inset:0;background:var(--card);opacity:0;transition:opacity 0s linear .3s}
+.vc.flipped .vsp::before{opacity:1}
 .vc.flipped .vflip{transform:rotateY(180deg)}
 .vf{position:absolute;inset:0}
 .vf.front{background:var(--ph) no-repeat center;background-size:cover}
-.vf.front>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vf.front>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;visibility:hidden}
+.vf.front>img.ok{visibility:visible}
 .vf.front i{position:absolute;inset:0;background:#000;opacity:.3;pointer-events:none;will-change:opacity}
 .vhint{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 14px 8px;text-align:center}
 .vdense{flex:none;width:36px;height:30px;border:0;border-radius:9px;background:rgba(var(--tint),.08);color:var(--mute);display:flex;align-items:center;justify-content:center}
@@ -273,6 +279,8 @@ details summary::-webkit-details-marker{display:none}
 .immersive .vtwrap{position:relative;padding:0}
 .immersive .vtstage::after{--vg:0,0,0}
 .vtveil{position:fixed;inset:0;z-index:60;pointer-events:none}
+.vt3d{display:none}
+.immersive .vt3d.on{display:block;position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:3;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.1);color:rgba(243,240,235,.82);font-size:12px;white-space:nowrap;pointer-events:none}
 .immersive .flowinfo{position:absolute;left:0;right:0;bottom:max(10px,calc(env(safe-area-inset-bottom) - 7px));height:auto;z-index:3;pointer-events:none;justify-content:center;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 .immersive .flowinfo img,.immersive .flowinfo .go{display:none}
 .immersive .flowinfo .tx{flex:none;max-width:70%;align-items:center;text-align:center}
@@ -752,7 +760,7 @@ const jitter = (id) => ((hash(id) % 100) / 100 - 0.5) * 2.4;
 function setInfo(it, small) {
   const d = S.details[it.id] || {};
   const img = $('#vti');
-  img.src = (small ? it.thumb || it.cover : it.cover || it.thumb) || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+  img.src = (small ? it.thumb || it.cover : it.cover || it.thumb) || 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   img.style.background = it.cover || it.thumb ? '' : colorOf(it.artist + it.title);
   $('#vtt').textContent = it.title;
   $('#vta').textContent = it.artist;
@@ -880,9 +888,10 @@ function renderVitrine(v, items) {
     '<div class="flowinfo"><img id="vti" alt="" decoding="async"><div class="tx"><span class="t" id="vtt"></span><span class="a" id="vta"></span><span class="m" id="vtm"></span></div>' +
     '<button class="go" id="vtgo" aria-label="Ouvrir la fiche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
     '<div class="scrub" id="vtscrub" aria-label="Parcourir rapidement"><div class="tr"></div><div class="th" id="vtth"></div><div class="bub" id="vtbub"></div></div>' +
-    '<div class="hint vhint"><button class="vdense" id="vtgyro" aria-label="Effet 3D selon l’inclinaison du téléphone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></button>' +
+    '<div class="hint vhint"><button class="vdense" id="vtgyro" aria-label="Effet 3D en paysage, selon l’inclinaison du téléphone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></button>' +
     '<span><span id="vtcount"></span> · <span id="vthint"></span></span>' +
-    '<button class="vdense" id="vtdense" aria-label="Tranches serrées"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M9 5v14M13 5v14M17 5v14M20 5v14"/></svg></button></div></div>';
+    '<button class="vdense" id="vtdense" aria-label="Tranches serrées"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M9 5v14M13 5v14M17 5v14M20 5v14"/></svg></button></div>' +
+    '<div class="vt3d" id="vt3d">Touche l’écran pour activer l’effet 3D</div></div>';
   const stage = V.stage = $('#vts');
   V.gy = stage.firstChild;
   V.th = $('#vtth'); V.count = $('#vtcount'); V.tw = $('#vtscrub').clientWidth;
@@ -904,6 +913,7 @@ function renderVitrine(v, items) {
   bar.onpointerup = bar.onpointercancel = () => { bar.classList.remove('active'); vDraw(); };
   vDraw(true);
   if (G.on) gyroListen();
+  vG3d();
 }
 function vHint() {
   const h = $('#vthint'); if (h) h.textContent = V.z < 0.5 ? 'touche une tranche pour ouvrir l’étagère' : 'pince pour zoomer, touche le disque du milieu pour le retourner';
@@ -952,7 +962,7 @@ function vGestures(stage) {
     if (!g || g.id !== e.pointerId) return;
     const dx = e.clientX - g.x0;
     if (!g.moved) { if (Math.abs(dx) < 5 && Math.abs(e.clientY - g.y0) < 5) return; g.moved = true; }
-    V.pos = soft(g.p0 - dx / V.rs, 0, n() - 1, 1.2);
+    V.pos = soft(g.p0 - dx / (V.rs * VDRAG), 0, n() - 1, 1.2);
     const t = performance.now();
     g.s.push([t, V.pos]); if (g.s.length > 10) g.s.shift();
     V.vel = vVelocity(g.s, t);
@@ -1047,10 +1057,11 @@ function vZoomDone() {
 }
 function vZoomSettle() { vAnimate({ z: clamp(V.z, ZMIN, ZMAX), pos: clamp(Math.round(V.pos), 0, V.list.length - 1), zoom: true }, 320); }
 // Élan après le doigt (décélération façon iOS), qui se termine pile sur un disque.
-const VTAU = 380;
+// VDRAG : le doigt parcourt 1,3 × l'écart entre deux tranches pour passer un disque ; VTAU : durée de l'élan.
+const VTAU = 320, VDRAG = 1.3;
 function vRelease(v) {
   const n = V.list.length;
-  v = clamp(v, -0.5, 0.5);
+  v = clamp(v, -0.3, 0.3);
   vGlide(clamp(Math.round(V.pos + v * VTAU), 0, n - 1), v);
 }
 function vGlide(to, v) {
@@ -1118,9 +1129,11 @@ function vRelayout(anim) {
   V.stage.style.cssText = vStageCss();
   vDraw(true);
   V.tw = $('#vtscrub') ? $('#vtscrub').clientWidth : 0;
+  if (!m.imm) gyroNeutral();
+  vG3d();
   if (anim) vVeil(m.imm);
 }
-const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 // Un disque de l'étagère ; les éléments sont recyclés (jamais recréés pendant l'élan).
 // Tranche et pochette « lointaine » utilisent la petite image ; la grande n'est chargée que près du centre, une fois l'étagère calmée.
 function makeCover() {
@@ -1130,6 +1143,9 @@ function makeCover() {
   n._sp = n.children[0]; n._fk = n.children[1]; n._cv = n.children[2]; n._flip = n._cv.firstChild;
   n._front = n._flip.firstChild; n._img = n._front.firstChild; n._sh = n._front.lastChild; n._ftf = '';
   n._tf = n._cf = n._o = ''; n._th = null; n._full = ''; n._has = false; n._near = false; n._i = -1; n._back = null; n._f3t = 0;
+  // la grande image n'apparaît qu'une fois chargée (dessous, la petite image tient la place)
+  n._img.onload = () => { if (n._has && n._img.getAttribute('src') === n._full) n._img.classList.add('ok'); };
+  n._img.onerror = () => n._img.classList.remove('ok');
   return n;
 }
 function assignCover(n, it) {
@@ -1140,7 +1156,7 @@ function assignCover(n, it) {
     for (const el of [n._sp, n._fk, n._front]) { el.style.backgroundImage = bg; el.style.backgroundColor = col; }
   }
   n._full = it.cover || '';
-  if (n._has) { n._has = false; n._img.src = BLANK; }
+  if (n._has) { n._has = false; n._img.classList.remove('ok'); n._img.src = BLANK; }
   if (n._back) { clearTimeout(n._f3t); n.classList.remove('flipped', 'f3d'); n._back.textContent = ''; }
 }
 function backHtml(it) {
@@ -1228,8 +1244,8 @@ function vDraw(force) {
   for (const [i, el] of V.nodes) {
     const d = i - pos, ad = Math.abs(d), near = ad < NEAR;
     if (near !== el._near) { el._near = near; el.classList.toggle('near', near); el._cf = el._o = ''; }
-    if (ad < 3.5) { if (!el._has && el._full && (slow || ad < 0.6)) { el._has = true; el._img.src = el._full; } }
-    else if (ad > 6 && el._has) { el._has = false; el._img.src = BLANK; }
+    if (ad < 3.5) { if (!el._has && el._full && (slow || ad < 0.6)) { el._has = true; el._img.classList.remove('ok'); el._img.src = el._full; } }
+    else if (ad > 6 && el._has) { el._has = false; el._img.classList.remove('ok'); el._img.src = BLANK; }
     if (force) el._tf = el._cf = el._o = el._ftf = '';
     if (!near && el._ftf !== ftf) { el._ftf = ftf; el._fk.style.transform = ftf; }
     const tf = 'translate3d(' + vPos(d).toFixed(1) + 'px,0,0) scale(' + vScale(d).toFixed(3) + ')';
@@ -1288,7 +1304,8 @@ function gyroQuat(al, be, ga) {
 function gyroOrient(e) {
   if (!vitrineOn()) { gyroUnlisten(); return; }
   if (e.beta == null || e.gamma == null) return;
-  G.got = true;
+  if (!G.got) { G.got = true; vG3d(); }
+  if (!isImm()) { gyroNeutral(); return; } // effet 3D en paysage seulement ; le neutre sera pris au passage en paysage
   const q = gyroQuat(e.alpha || 0, e.beta, e.gamma), now = performance.now(), ang = scrAngle();
   const dt = G.t ? clamp((now - G.t) / 1000, 0, 0.25) : 0;
   G.t = now;
@@ -1301,13 +1318,13 @@ function gyroOrient(e) {
   const rz = w0 * z1 - x0 * y1 + y0 * x1 - z0 * w1;
   if (rw < 0) { rw = -rw; rx = -rx; ry = -ry; }
   const s = Math.hypot(rx, ry, rz);
-  if (s > 0.5) { G.q0 = q.slice(); return; } // grand changement de position (≈ 60°) : nouveau neutre
+  if (s > 0.5) { G.q0 = q.slice(); return; } // grand changement de position (≈ 60°, rotation de l'écran) : nouveau neutre
   const k = s > 1e-9 ? 2 * Math.atan2(s, rw) / s * 180 / Math.PI : 360 / Math.PI;
   const [lr, ud] = gyroAxes(rx * k, ry * k);
   G.lr = clamp(lr, -20, 20); G.ud = clamp(ud, -20, 20);
-  // le neutre suit doucement la main (≈ 2 s)
+  // le neutre suit doucement la main (≈ 3,5 s)
   if (dt) {
-    const a = 1 - Math.exp(-dt / 2), sg = w0 * w1 + x0 * x1 + y0 * y1 + z0 * z1 < 0 ? -1 : 1;
+    const a = 1 - Math.exp(-dt / 3.5), sg = w0 * w1 + x0 * x1 + y0 * y1 + z0 * z1 < 0 ? -1 : 1;
     for (let j = 0; j < 4; j++) b[j] += (sg * q[j] - b[j]) * a;
     const m = Math.hypot(b[0], b[1], b[2], b[3]) || 1;
     for (let j = 0; j < 4; j++) b[j] /= m;
@@ -1318,9 +1335,10 @@ function gyroTick() {
   G.raf = 0;
   const el = V.gy;
   if (!el || !el.isConnected) return;
+  if (!isImm()) { gyroNeutral(); return; }
   G.slr += (G.lr - G.slr) * 0.22; G.sud += (G.ud - G.sud) * 0.22;
-  const y = G.slr, x = G.sud;
-  const tf = 'perspective(' + Math.round(V.cw * 3.2) + 'px) translate3d(' + (y * 1.5).toFixed(1) + 'px,' + (x * 0.8).toFixed(1) + 'px,0) rotateY(' + (-y * 0.75).toFixed(2) + 'deg) rotateX(' + (x * 0.5).toFixed(2) + 'deg)';
+  const y = clamp(G.slr * 1.5, -28, 28), x = clamp(G.sud * 1.5, -24, 24);
+  const tf = 'perspective(' + Math.round(V.cw * 2.6) + 'px) translate3d(' + (y * 2.2).toFixed(1) + 'px,' + x.toFixed(1) + 'px,0) rotateY(' + (-y * 0.75).toFixed(2) + 'deg) rotateX(' + (x * 0.6).toFixed(2) + 'deg)';
   if (tf !== G.last) { G.last = tf; el.style.transform = tf; }
   if (Math.abs(G.lr - G.slr) > 0.02 || Math.abs(G.ud - G.sud) > 0.02) G.raf = requestAnimationFrame(gyroTick);
 }
@@ -1349,22 +1367,41 @@ function gyroAsk() {
     G.asking = false;
     if (r === 'granted') { G.ok = true; gyroUnlisten(); gyroListen(); }
     else { G.denied = true; const b = $('#vtgyro'); if (b) b.classList.remove('on'); }
+    vG3d();
   }, () => { G.asking = false; });
 }
+// Retour au neutre (portrait, ou effet coupé).
+function gyroNeutral() {
+  G.q0 = null; G.lr = G.ud = G.slr = G.sud = 0;
+  if (G.last) { G.last = ''; if (V.gy) V.gy.style.transform = ''; }
+}
+const gyroNeedsAsk = () => [window.DeviceOrientationEvent, window.DeviceMotionEvent].some((E) => E && typeof E.requestPermission === 'function');
+// En paysage, tant que l'iPhone n'a pas donné l'autorisation (elle ne peut être demandée qu'après un toucher), on l'indique.
+function vG3d() {
+  const h = $('#vt3d');
+  if (h) h.classList.toggle('on', G.on && !G.denied && !G.got && !G.ok && gyroNeedsAsk());
+}
+// Autorisation déjà accordée pendant cette session (rechargement, retour dans l'app) : l'effet est prêt sans attendre un toucher.
+(() => {
+  const O = window.DeviceOrientationEvent;
+  if (!G.on || !O || typeof O.requestPermission !== 'function') return;
+  try { Promise.resolve(O.requestPermission()).then((r) => { if (r === 'granted') { G.ok = true; gyroUnlisten(); if (vitrineOn()) gyroListen(); vG3d(); } }, () => {}); } catch (_) {}
+})();
 const gyroGesture = (e) => { if (G.on && !G.got && !G.ok && (vitrineOn() || (e.target.closest && e.target.closest('[data-view="vitrine"]')))) gyroAsk(); };
 document.addEventListener('touchend', gyroGesture, { capture: true, passive: true });
 document.addEventListener('click', gyroGesture, true);
 function gyroStop() {
   gyroUnlisten();
   cancelAnimationFrame(G.raf);
-  G.raf = 0; G.got = false; G.lr = G.ud = G.slr = G.sud = 0; G.last = '';
-  if (V.gy) V.gy.style.transform = '';
+  G.raf = 0; G.got = false;
+  G.last = 'x'; gyroNeutral();
 }
 function gyroToggle() {
   if (G.denied) { G.denied = false; G.on = true; } else G.on = !G.on;
   try { LS.setItem('dc.gyro', G.on ? '1' : '0'); } catch (_) {}
   if (G.on) gyroAsk(); else gyroStop();
   const b = $('#vtgyro'); if (b) b.classList.toggle('on', G.on && !G.denied);
+  vG3d();
 }
 
 /* ---------- Frise des années ---------- */
