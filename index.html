@@ -101,22 +101,26 @@ h1{margin:0;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em
 .vpad{flex:none;width:calc(50% - var(--st) / 2)}
 /* Chaque pochette est dans son emplacement du rail et défile nativement avec lui ;
    seul son décalage par rapport à l'emplacement est animé, d'après sa position à l'écran (timeline view()). */
-.vs{flex:none;width:var(--st);height:100%;scroll-snap-align:center;position:relative}
+.vs{flex:none;width:var(--st);height:100%;scroll-snap-align:center;position:relative;contain:layout style size;pointer-events:none}
 .vtscroll{touch-action:pan-x}
+/* Profondeur : l'étagère se fond dans le fond de l'écran vers les bords. */
+.vtstage::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;--vg:var(--bgc);background:linear-gradient(90deg,rgba(var(--vg),.78),rgba(var(--vg),.42) 6%,rgba(var(--vg),.14) 17%,rgba(var(--vg),0) 30%,rgba(var(--vg),0) 70%,rgba(var(--vg),.14) 83%,rgba(var(--vg),.42) 94%,rgba(var(--vg),.78))}
 /* Un disque de l'étagère : sa tranche face à nous, la pochette accrochée à droite et inclinée vers le fond.
    Chaque disque passe devant la pochette du précédent (z-index croissant de gauche à droite). */
-.vc{position:absolute;left:calc(50% - var(--sp) / 2);top:18px;width:var(--sp);height:var(--cw);will-change:transform}
+.vc{position:absolute;left:calc(50% - var(--sp) / 2);top:var(--top);width:var(--sp);height:var(--cw);will-change:transform;pointer-events:auto}
 .vc.flipped .vf.back{pointer-events:auto}
-.vsp{position:absolute;inset:0;overflow:hidden;border-radius:1.5px;background:#1d1b1c;box-shadow:0 10px 18px rgba(var(--shc),.25)}
-.vsp img{position:absolute;left:0;top:0;width:var(--cw);height:100%;max-width:none;object-fit:cover;display:block}
-.vsp::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(0,0,0,.35) 18%,rgba(0,0,0,.5) 80%,rgba(0,0,0,.7));pointer-events:none}
-.vsp span{position:absolute;z-index:1;inset:6px -2px;writing-mode:vertical-rl;line-height:var(--sp);font-family:"Inter Tight",Inter,sans-serif;font-weight:600;font-size:max(6.5px,calc(var(--sp) * .62));letter-spacing:.01em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.vsp span i{font-style:normal;opacity:.7;margin:4px 0}
-.vcv{position:absolute;left:100%;top:0;width:var(--cw);height:var(--cw);transform-origin:0 50%;transform-style:preserve-3d;transform:perspective(var(--pp)) rotateY(72deg)}
+.vsp{position:absolute;inset:0;border-radius:1px;background:#1d1b1c no-repeat 0 0;background-size:var(--cw) var(--cw);box-shadow:0 8px 16px rgba(var(--shc),.22)}
+.vsp::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 35%,rgba(0,0,0,.3) 65%,rgba(0,0,0,.55))}
+/* Pochette loin du centre : figée à son angle de repos, dessinée à plat (trapèze) plutôt qu'en vrai 3D. */
+.vfk{position:absolute;left:100%;top:0;width:0;height:100%;background:var(--ph) no-repeat 0 0;background-size:100% 100%}
+.vfk i{position:absolute;inset:0;background:#000}
+.vcv{display:none;position:absolute;left:100%;top:0;width:var(--cw);height:var(--cw);transform-origin:0 50%;transform-style:preserve-3d;transform:perspective(var(--pp)) rotateY(72deg)}
+.vc.near .vcv{display:block}
+.vc.near .vfk{display:none}
 .vflip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .vc.flipped .vflip{transform:rotateY(180deg)}
 .vf{position:absolute;inset:0;border-radius:2px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.vf.front{background:var(--ph);overflow:hidden}
+.vf.front{background:var(--ph) no-repeat center;background-size:cover;overflow:hidden}
 .vf.front>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .vf.front i{position:absolute;inset:0;background:#000;opacity:.3;pointer-events:none}
 .vhint{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 14px 8px;text-align:center}
@@ -268,9 +272,10 @@ html,body,#app,#main{transition:background-color .7s ease}
 .immersive,.immersive body,.immersive #app,.immersive #main{background:#000}
 .immersive #tabs,.immersive #main>.top,.immersive #main>.chipbar,.immersive #banner,.immersive .scrub,.immersive .vhint{display:none!important}
 .immersive #view{justify-content:center}
-.immersive .vtwrap{padding:0 0 env(safe-area-inset-bottom)}
+.immersive .vtwrap{position:relative;padding:0}
+.immersive .vtstage::after{--vg:0,0,0}
 .immersive .vsp{box-shadow:0 10px 24px rgba(0,0,0,.6)}
-.immersive .flowinfo{height:52px;justify-content:center;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.immersive .flowinfo{position:absolute;left:0;right:0;bottom:max(6px,calc(env(safe-area-inset-bottom) - 12px));height:auto;z-index:3;pointer-events:none;justify-content:center;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 .immersive .flowinfo img,.immersive .flowinfo .go{display:none}
 .immersive .flowinfo .tx{flex:none;max-width:70%;align-items:center;text-align:center}
 .immersive .flowinfo .t{color:#f3f0eb;font-size:17px}
@@ -757,10 +762,12 @@ function setInfo(it) {
   $('#vtgo').dataset.open = it.id;
 }
 
-/* ---------- Vitrine (pochettes en défilé) ---------- */
-// Le défilement natif de l'iPhone sert de « rail » invisible (élan et calage du système, un cran = V.step px de doigt).
-// Les pochettes sont dans un calque séparé : le script les place d'après la position du rail, sans jamais toucher à la mise en page.
-const V = { sc: null, stage: null, list: [], nodes: new Map(), free: [], lastC: -1, raf: 0, th: null, tw: 0, pre: new Set(), cw: 200, T: 12, step: 32, gapO: 18, z: 1, W: 390, win: 12, scrubI: -1, count: null };
+/* ---------- Vitrine (étagère de disques) ---------- */
+// Le défilement natif de l'iPhone sert de « rail » invisible (élan et calage du système) : un emplacement par disque, large de V.rs.
+// Chaque disque est accroché à son emplacement ; seul son décalage visuel est animé, d'après la position de l'emplacement à l'écran.
+// Pendant un pincement ou une animation, le rail est figé et le script place lui-même les disques (transformations seules, aucune mise en page).
+const V = { sc: null, stage: null, list: [], slots: null, nodes: new Map(), free: [], lastC: -1, raf: 0, praf: 0, anim: 0, th: null, tw: 0, pre: new Set(), count: null, scrubI: -1,
+  cw: 200, T: 7, gapO: 18, z: 1, W: 390, H: 240, top: 18, win: 12, live: false, pos: 0, lpos: 0, lrs: 1, sda: false, pz: null, saveT: 0 };
 function groupKey(it) {
   if (S.sort === 'year') return String(yearOf(it) || '?');
   if (S.sort === 'added') { const d = new Date(it.added); return isNaN(d) ? '?' : d.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' }); }
@@ -768,33 +775,42 @@ function groupKey(it) {
   const ch = t.charAt(0).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   return /[A-Z]/.test(ch) ? ch : '#';
 }
-// Géométrie de l'étagère. V.z règle l'ouverture de 0 (tranches serrées) à 1 (étagère ouverte) :
-// au repos les disques sont serrés ; autour du disque du milieu l'étagère s'ouvre pour montrer sa pochette presque de face.
-// V.cw : taille des pochettes, V.T : épaisseur de la tranche, V.step : écart au repos (= un cran de défilement).
-const VR = 8; // au-delà de ±VR crans, l'écart est constant
-function vSize() {
-  V.step = V.T + 2 + V.z * (V.gapO - 2);
-  V.win = Math.min(90, Math.ceil(V.W / 2 / V.step) + 5);
-}
+// Zoom V.z : de ZMIN (étagère vue de loin, disques plus petits) à 0 (tranches serrées), 1 (étagère ouverte) et ZMAX (grande ouverture).
+const VR = 8, ZMIN = -0.6, ZMAX = 1.6, NEAR = 3.5;
+// Profondeur aux extrémités : l'étagère s'éloigne vers les bords (disques plus serrés et plus petits).
+const WA = 0.55, WB = 0.45, UM = 1.1;
+const soft = (v, lo, hi, m) => (v > hi ? hi + m * (1 - Math.exp(-(v - hi) / m)) : v < lo ? lo - m * (1 - Math.exp(-(lo - v) / m)) : v);
+function vSh(d) { const zs = clamp(V.z, 0, 1); return zs * 0.42 * (1 - Math.exp(-(d * d) / 0.7)) + (1 - zs) * 0.3; }
+const vTh = (d) => V.thr - (V.thr - V.th0) * Math.exp(-(d * d) / 0.7);
+const vCf = (d) => 'perspective(' + V.pp + 'px) rotateY(' + vTh(d).toFixed(2) + 'deg)';
 function vGeom() {
-  const H = V.cw, T = V.T, S = V.step, z = V.z;
-  V.th0 = 85 - z * (85 - 26); V.thr = 85 - z * (85 - 72); V.pp = Math.round(H * 1.6);
+  const zg = clamp(V.z, 0, ZMAX + 0.3), H = V.cw, T = V.T;
+  V.s = V.z < 0 ? Math.max(0.45, 1 + 0.5 * V.z) : 1;
+  const S = V.step = T + 2 + zg * (V.gapO - 2);
+  V.rs = S * V.s;
+  V.th0 = Math.max(2, zg <= 1 ? 85 - zg * 59 : 26 - (zg - 1) * 30);
+  V.thr = zg <= 1 ? 85 - zg * 13 : 72 - (zg - 1) * 16;
+  V.pp = Math.round(H * 1.6);
   // largeur visible d'une pochette inclinée de a degrés (perspective appliquée depuis la tranche)
   const proj = (a) => { const r = a * Math.PI / 180; return H * Math.cos(r) * V.pp / (V.pp + H * Math.sin(r)); };
-  const shape = (u) => Math.exp(-((u - 0.5) * (u - 0.5)) / (2 * 0.3));
+  const shape = (u) => Math.exp(-((u - 0.5) * (u - 0.5)) / 0.6);
   const h = 0.05, N = Math.round(VR / h);
   let I = 0; for (let k = 0; k < 20; k++) I += shape((k + 0.5) / 20) / 20;
-  const E = Math.max(0, (T + proj(V.th0) + 4 * z - S) / I);
+  const zo = Math.min(zg, 1.3);
+  const E = Math.max(0, (T + proj(V.th0) + 4 * zo - S) / I);
   const g = (u) => S + E * shape(u);
   const tab = new Float32Array(2 * N + 1);
-  tab[N] = 0;
   for (let k = 1; k <= N; k++) {
     tab[N + k] = tab[N + k - 1] + (g((k - 1) * h) + g(k * h)) / 2 * h;
     tab[N - k] = tab[N - k + 1] - (g(-(k - 1) * h) + g(-k * h)) / 2 * h;
   }
   V.tab = tab; V.tabN = N; V.tabH = h;
-  // on centre l'ouverture (entre la tranche du disque du milieu et celle du suivant)
-  V.x0 = (tab[N] + tab[N + Math.round(1 / h)]) / 2;
+  // on centre le disque ouvert (sa tranche et sa pochette), pas seulement l'écart entre deux tranches
+  V.x0 = (tab[N] + tab[N + Math.round(1 / h)]) / 2 - T / 2 - 2 * zo;
+  // Loin du centre, la pochette garde son angle de repos : on la dessine en 2D (trapèze) au lieu d'un vrai calque 3D, bien plus léger.
+  const r = V.thr * Math.PI / 180, f = V.pp / (V.pp + H * Math.sin(r));
+  V.pw = H * Math.cos(r) * f; V.pt = H * (1 - f) / 2; V.fs = vSh(99);
+  V.fkk = V.pw.toFixed(1) + '|' + V.pt.toFixed(1) + '|' + V.fs.toFixed(3);
 }
 function vX(d) {
   const N = V.tabN, h = V.tabH, t = V.tab;
@@ -803,42 +819,55 @@ function vX(d) {
   const f = d / h + N, k = Math.floor(f), r = f - k;
   return t[k] + (t[Math.min(k + 1, 2 * N)] - t[k]) * r - V.x0;
 }
-const vTh = (d) => V.thr - (V.thr - V.th0) * Math.exp(-(d * d) / (2 * 0.35));
-const vTf = (d) => 'translate3d(' + (vX(d) - d * V.step).toFixed(2) + 'px,0,0)';
-const vCf = (d) => 'perspective(' + V.pp + 'px) rotateY(' + vTh(d).toFixed(2) + 'deg)';
-const vSh = (d) => (V.z * 0.42 * (1 - Math.exp(-(d * d) / (2 * 0.35))) + (1 - V.z) * 0.3).toFixed(3);
-// Animations pilotées par le défilement (Safari 26+, Chrome) : le navigateur place lui-même chaque disque
-// d'après la position de son emplacement à l'écran. Sinon (et pendant un zoom), le script s'en charge (même géométrie).
+function vWarp(x) {
+  const u = x / V.W, a = Math.abs(u);
+  if (a <= UM) return x / (1 + WA * u * u);
+  const q = 1 + WA * UM * UM;
+  return Math.sign(u) * (UM / q + (1 - WA * UM * UM) / (q * q) * (a - UM)) * V.W;
+}
+// position à l'écran (centre de la tranche, par rapport au milieu) et échelle du disque situé à d crans du centre
+const vPos = (d) => vWarp(V.s * vX(d));
+const vScale = (d) => { const u = Math.min(UM, Math.abs(V.s * vX(d) / V.W)); return V.s / (1 + WB * u * u); };
+function vInv(X) { let lo = -600, hi = 600; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (vPos(m) < X) lo = m; else hi = m; } return (lo + hi) / 2; }
+function vSize() {
+  const need = V.W / 2 + Math.max(60, V.pw * V.s + 24);
+  V.win = Math.min(170, Math.ceil(Math.max(vInv(need), -vInv(-need))) + 2);
+}
+// Animations pilotées par le défilement (Safari 26+, Chrome) : le navigateur place lui-même chaque disque d'après la position
+// de son emplacement à l'écran, sans attendre le script. Sinon (et pendant un zoom), le script s'en charge avec la même géométrie.
 const SDA = (() => { try { return CSS.supports('animation-timeline: view(inline -100px)'); } catch (_) { return false; } })();
-function vKeyframes(W) {
+function vKeyframes() {
   if (!SDA) return;
-  const half = (W + V.T) / 2;
-  const inset = Math.max(0, Math.ceil(V.win * V.step - half));
-  const D = (half + inset) / V.step;
-  V.vi = -inset + 'px';
+  const W = V.W, half = (W + V.T) / 2;
+  const inset = Math.max(0, Math.ceil((V.win + 1) * V.rs - half));
+  const D = (half + inset) / V.rs, vi = -inset + 'px';
   let st = document.getElementById('vtkf');
   if (!st) { st = document.createElement('style'); st.id = 'vtkf'; document.head.appendChild(st); }
   const key = (d) => ((D - d) / (2 * D) * 100).toFixed(4) + '%';
-  const ds = [D];
-  const R = Math.min(VR, D - 0.01);
-  for (let d = Math.floor(R * 4) / 4; d >= -R; d -= 0.25) ds.push(d);
+  // fin près du centre (l'étagère s'y ouvre), puis tous les ~16 px : moins d'images-clés = reprise en main plus rapide
+  const R = Math.min(VR, D - 0.01), q = Math.max(0.5, Math.round(32 / V.rs) / 2), ds = [D];
+  for (let d = Math.floor((D - 1e-6) / q) * q; d > R; d -= q) ds.push(d);
+  for (let d = Math.floor(R * 2) / 2; d >= -R; d -= Math.abs(d) < 2 ? 0.125 : Math.abs(d) <= 3 ? 0.25 : 0.5) ds.push(d);
+  for (let d = -Math.floor(R / q) * q - q; d > -D; d -= q) ds.push(d);
   ds.push(-D);
-  // La pochette a sa propre boîte (plus large, décalée à droite de la tranche) : sa timeline avance
-  // à un autre rythme. On convertit chaque position d du disque en pourcentage de SA timeline.
+  const tf = (d) => 'transform:translate3d(' + (vPos(d) - d * V.rs).toFixed(2) + 'px,0,0) scale(' + vScale(d).toFixed(4) + ')';
+  // La pochette a sa propre boîte (à droite de la tranche) : sa timeline avance à un autre rythme.
+  // On convertit chaque position d du disque en pourcentage de SA timeline.
   const L = W + 2 * inset + V.cw, a0 = W / 2 + inset - V.T / 2;
-  const pc = (d) => (a0 - d * V.step) / L;
+  const pc = (d) => (a0 - d * V.rs) / L;
   const cds = [];
   for (let d = 4; d >= -4; d -= 0.25) cds.push(d); // au-delà de ±3 crans l'angle ne bouge plus
-  const ck = (fn) => cds.map((d) => (clamp(pc(d), 0, 1) * 100).toFixed(4) + '%{' + fn(d) + '}').join('') + '0%{' + fn(a0 / V.step) + '}100%{' + fn((a0 - L) / V.step) + '}';
-  st.textContent = '@keyframes vtc{' + ds.map((d) => key(d) + '{transform:' + vTf(d) + '}').join('') + '}' +
+  const ck = (fn) => cds.map((d) => (clamp(pc(d), 0, 1) * 100).toFixed(4) + '%{' + fn(d) + '}').join('') + '0%{' + fn(a0 / V.rs) + '}100%{' + fn((a0 - L) / V.rs) + '}';
+  st.textContent = '@keyframes vtc{' + ds.map((d) => key(d) + '{' + tf(d) + '}').join('') + '}' +
     '@keyframes vtr{' + ck((d) => 'transform:' + vCf(d)) + '}' +
-    '@keyframes vts{' + ck((d) => 'opacity:' + vSh(d)) + '}' +
-    '.vsda .vc{animation:vtc linear both;animation-timeline:view(inline ' + V.vi + ')}' +
-    '.vsda .vc .vcv{animation:vtr linear both;animation-timeline:view(inline ' + V.vi + ')}' +
-    '.vsda .vc .front i{animation:vts linear both;animation-timeline:view(inline ' + V.vi + ')}';
+    '@keyframes vts{' + ck((d) => 'opacity:' + vSh(d).toFixed(3)) + '}' +
+    '.vsda .vc{animation:vtc linear both;animation-timeline:view(inline ' + vi + ')}' +
+    '.vsda .vc.near .vcv{animation:vtr linear both;animation-timeline:view(inline ' + vi + ')}' +
+    '.vsda .vc.near .front i{animation:vts linear both;animation-timeline:view(inline ' + vi + ')}';
 }
 // Paysage dans la vitrine : mode immersif (fond noir, rien d'autre que l'étagère).
 const isLand = () => window.innerWidth > window.innerHeight && window.innerHeight < 560;
+const isImm = () => document.documentElement.classList.contains('immersive');
 function applyImmersive() {
   const on = S.tab === 'collection' && S.view === 'vitrine' && isLand();
   const root = document.documentElement;
@@ -848,24 +877,43 @@ function applyImmersive() {
   if (!on) applyTheme();
   return true;
 }
+// Taille des pochettes selon la place disponible ; en paysage l'étagère est centrée dans toute la hauteur de l'écran.
+function vMeasure(v) {
+  const imm = isImm();
+  const avail = Math.round($('#main').getBoundingClientRect().bottom - v.getBoundingClientRect().top);
+  const W = (V.sc && V.sc.isConnected ? V.sc.clientWidth : v.clientWidth) || window.innerWidth;
+  const cw = Math.round(imm ? clamp(avail - 112, 150, 460) : clamp(Math.min(W * 0.56, avail - 175), 130, 380));
+  return { imm, W, cw, H: imm ? Math.max(avail, cw + 40) : cw + 40 };
+}
+function vSetSize(m) {
+  V.W = m.W; V.cw = m.cw; V.H = m.H;
+  V.T = Math.round(clamp(m.cw * 0.03, 5, 10));
+  V.gapO = Math.round(m.cw * 0.085);
+  V.top = m.imm ? Math.round((m.H - m.cw) / 2) : 18;
+}
+const vStageCss = () => 'height:' + V.H + 'px;--cw:' + V.cw + 'px;--sp:' + V.T + 'px;--st:' + V.rs + 'px;--pp:' + V.pp + 'px;--top:' + V.top + 'px';
+// Forme de la pochette lointaine : posée sur chaque disque visible (une variable sur l'étagère obligerait à recalculer les 1000 emplacements).
+function vFake(el) {
+  if (el._fkk === V.fkk) return;
+  el._fkk = V.fkk;
+  const s = el._fk.style;
+  s.width = V.pw.toFixed(1) + 'px';
+  s.clipPath = s.webkitClipPath = 'polygon(0 0,100% ' + V.pt.toFixed(1) + 'px,100% calc(100% - ' + V.pt.toFixed(1) + 'px),0 100%)';
+  el._fs.style.opacity = V.fs.toFixed(3);
+}
+let vRestore = LS.getItem('dc.vid'); // après une fermeture de l'app, on retrouve le disque où on s'était arrêté
 function renderVitrine(v, items) {
-  V.list = items; V.nodes = new Map(); V.free = []; V.lastC = -1; V.pre = new Set(); V.scrubI = -1;
-  const imm = document.documentElement.classList.contains('immersive');
+  cancelAnimationFrame(V.anim); cancelAnimationFrame(V.praf); V.anim = V.praf = 0; V.live = false; V.pz = null; V.sc = null;
+  V.list = items; V.nodes = new Map(); V.free = []; V.lastC = -1; V.scrubI = -1;
+  if (vRestore) { const k = items.findIndex((it) => String(it.id) === vRestore); if (k >= 0) S.pos = k; vRestore = null; }
   const zs = Number(LS.getItem('dc.vz'));
-  V.z = LS.getItem('dc.vz') === null ? (LS.getItem('dc.vdense') === '1' ? 0 : 1) : clamp(isNaN(zs) ? 1 : zs, 0, 1);
-  // Taille des pochettes selon la place disponible (largeur et hauteur d'écran).
-  const avail = $('#main').getBoundingClientRect().bottom - v.getBoundingClientRect().top;
-  const W = V.W = v.clientWidth || window.innerWidth;
-  V.cw = Math.round(imm ? clamp(avail - 118, 150, 420) : clamp(Math.min(W * 0.56, avail - 175), 130, 380));
-  V.T = Math.round(clamp(V.cw * 0.052, 9, 17));
-  V.gapO = Math.round(V.cw * 0.085);
-  vSize(); vGeom();
-  const H = V.cw + 40;
+  V.z = LS.getItem('dc.vz') === null ? (LS.getItem('dc.vdense') === '1' ? 0 : 1) : clamp(isNaN(zs) ? 1 : zs, ZMIN, ZMAX);
+  vSetSize(vMeasure(v)); vGeom(); vSize();
   let slots = '';
   for (let i = 0; i < items.length; i++) slots += '<div class="vs"></div>';
   V.sda = SDA;
-  vKeyframes(W);
-  v.innerHTML = '<div class="vtwrap"><div class="vtstage' + (V.sda ? ' vsda' : '') + '" style="height:' + H + 'px;--cw:' + V.cw + 'px;--sp:' + V.T + 'px;--st:' + V.step + 'px;--pp:' + V.pp + 'px"><div class="vtscroll" id="vts"><div class="vpad"></div>' + slots + '<div class="vpad"></div></div></div>' +
+  vKeyframes();
+  v.innerHTML = '<div class="vtwrap"><div class="vtstage' + (V.sda ? ' vsda' : '') + '" style="' + vStageCss() + '"><div class="vtscroll" id="vts"><div class="vpad"></div>' + slots + '<div class="vpad"></div></div></div>' +
     '<div class="flowinfo"><img id="vti" alt="" decoding="async"><div class="tx"><span class="t" id="vtt"></span><span class="a" id="vta"></span><span class="m" id="vtm"></span></div>' +
     '<button class="go" id="vtgo" aria-label="Ouvrir la fiche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
     '<div class="scrub" id="vtscrub" aria-label="Parcourir rapidement"><div class="tr"></div><div class="th" id="vtth"></div><div class="bub" id="vtbub"></div></div>' +
@@ -873,110 +921,168 @@ function renderVitrine(v, items) {
     '<span><span id="vtcount"></span> · <span id="vthint"></span></span>' +
     '<button class="vdense" id="vtdense" aria-label="Tranches serrées"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M9 5v14M13 5v14M17 5v14M20 5v14"/></svg></button></div></div>';
   const sc = V.sc = $('#vts');
-  V.stage = sc.parentNode;
-  V.slots = sc.querySelectorAll('.vs'); V.th = $('#vtth'); V.count = $('#vtcount'); V.tw = $('#vtscrub').clientWidth;
-  sc.scrollLeft = clamp(Math.round(S.pos), 0, items.length - 1) * V.step;
-  sc.addEventListener('scroll', () => { if (!V.raf) V.raf = requestAnimationFrame(() => { V.raf = 0; drawVitrine(); }); }, { passive: true });
+  const stage = V.stage = sc.parentNode;
+  V.slots = sc.children; // [pad, slot 0, slot 1, …, pad]
+  V.th = $('#vtth'); V.count = $('#vtcount'); V.tw = $('#vtscrub').clientWidth;
+  if (sc.clientWidth && sc.clientWidth !== V.W) { V.W = sc.clientWidth; vGeom(); vSize(); vKeyframes(); }
+  V.lrs = V.rs;
+  sc.scrollLeft = clamp(Math.round(S.pos), 0, items.length - 1) * V.rs;
+  sc.addEventListener('scroll', () => {
+    if (V.live || V.raf) return;
+    V.raf = requestAnimationFrame(() => { V.raf = 0; if (V.live || !V.sc) return; if (V.sc.clientWidth !== V.W) { vRelayout(false); return; } drawVitrine(); });
+  }, { passive: true });
   vHint();
-  $('#vtdense').onclick = () => vZoomTo(V.z > 0.5 ? 0 : 1);
+  $('#vtdense').onclick = () => { if (!V.live) vAnimate({ z: V.z > 0.5 ? 0 : 1 }, 520); };
   $('#vtgyro').onclick = () => gyroToggle();
-  $('#vtgyro').classList.toggle('on', G.on);
+  $('#vtgyro').classList.toggle('on', G.on && !G.denied);
   // Toucher un disque : celui du milieu se retourne, les autres viennent au milieu ; en tranches serrées, l'étagère s'ouvre dessus.
   sc.addEventListener('click', (e) => {
-    if (e.target.closest('a, button')) return; // boutons du dos de pochette
+    if (e.target.closest('a, button') || V.live) return; // boutons du dos de pochette
     const card = e.target.closest('.vc');
     if (!card) return;
     const i = card._i, c = V.lastC;
-    if (V.z < 0.5) { sc.scrollLeft = i * V.step; drawVitrine(); vZoomTo(1); return; }
+    if (V.z < 0.5) { vAnimate({ pos: i, z: 1 }, 560); return; }
     if (card.classList.contains('flipped') || i === c) { flipCover(i); return; }
-    sc.scrollTo({ left: i * V.step, behavior: 'smooth' });
+    sc.scrollTo({ left: i * V.rs, behavior: 'smooth' });
   });
-  // Pincer : l'étagère se resserre ou s'ouvre en suivant les doigts.
-  const stage = V.stage;
-  let z0 = 1, p0 = 0;
-  const pinch = (s) => vSetZ(z0 + Math.log2(Math.max(0.05, s)) * 1.1);
-  const start = () => { z0 = V.z; vLive(true); sc.style.overflowX = 'hidden'; };
-  const end = () => { sc.style.overflowX = ''; vLive(false); };
-  stage.addEventListener('gesturestart', (e) => { e.preventDefault(); start(); }, { passive: false });
-  stage.addEventListener('gesturechange', (e) => { e.preventDefault(); pinch(e.scale); }, { passive: false });
-  stage.addEventListener('gestureend', (e) => { e.preventDefault(); end(); }, { passive: false });
-  if (!('ongesturestart' in window)) {
-    const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-    stage.addEventListener('touchstart', (e) => { if (e.touches.length === 2) { p0 = dist(e.touches); start(); } }, { passive: true });
-    stage.addEventListener('touchmove', (e) => { if (e.touches.length === 2 && p0) pinch(dist(e.touches) / p0); }, { passive: true });
-    stage.addEventListener('touchend', (e) => { if (p0 && e.touches.length < 2) { p0 = 0; end(); } }, { passive: true });
-  }
-  const askGyro = () => { if (G.on && !G.listening) gyroStart(true); };
-  stage.addEventListener('touchend', askGyro, { passive: true });
-  stage.addEventListener('click', askGyro);
+  // Pincer : l'étagère s'ouvre ou se resserre en suivant les doigts, autour du disque qui est sous les doigts.
+  const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  const mid = (t) => (t[0].clientX + t[1].clientX) / 2;
+  stage.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 2) return;
+    cancelAnimationFrame(V.anim); V.anim = 0;
+    vLive(true);
+    const r = stage.getBoundingClientRect();
+    V.pcx = r.left + r.width / 2;
+    const fx = mid(e.touches) - V.pcx;
+    V.pz = { d0: Math.max(12, dist(e.touches)), z0: V.z, raw: V.z, fx, f: V.pos + vInv(fx) };
+  }, { passive: true });
+  stage.addEventListener('touchmove', (e) => {
+    const p = V.pz;
+    if (!p || e.touches.length < 2) return;
+    p.raw = p.z0 + Math.log2(dist(e.touches) / p.d0) * 1.5;
+    p.fx = mid(e.touches) - V.pcx;
+    if (!V.praf) V.praf = requestAnimationFrame(vPinchFrame);
+  }, { passive: true });
+  const pend = (e) => { if (V.pz && e.touches.length < 2) { V.pz = null; cancelAnimationFrame(V.praf); V.praf = 0; vSettle(); } };
+  stage.addEventListener('touchend', pend, { passive: true });
+  stage.addEventListener('touchcancel', pend, { passive: true });
+  // empêche le zoom de la page par Safari pendant le pincement
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach((t) => stage.addEventListener(t, (e) => e.preventDefault(), { passive: false }));
   const bar = $('#vtscrub'), bub = $('#vtbub');
   const scrubTo = (e) => {
     const r = bar.getBoundingClientRect(), f = clamp((e.clientX - r.left) / r.width, 0, 1);
     const i = Math.round(f * (items.length - 1));
-    if (i !== V.scrubI) { V.scrubI = i; sc.scrollLeft = i * V.step; bub.textContent = groupKey(items[i]); }
+    if (i !== V.scrubI) { V.scrubI = i; sc.scrollLeft = i * V.rs; bub.textContent = groupKey(items[i]); }
     bub.style.left = (f * 100) + '%';
   };
-  bar.onpointerdown = (e) => { try { bar.setPointerCapture(e.pointerId); } catch (_) {} bar.classList.add('active'); scrubTo(e); };
+  bar.onpointerdown = (e) => { if (V.live) return; try { bar.setPointerCapture(e.pointerId); } catch (_) {} bar.classList.add('active'); scrubTo(e); };
   bar.onpointermove = (e) => { if (bar.classList.contains('active')) scrubTo(e); };
   bar.onpointerup = bar.onpointercancel = () => bar.classList.remove('active');
   drawVitrine();
-  if (G.on) gyroStart(false);
+  if (G.on) gyroListen();
 }
 function vHint() {
-  const h = $('#vthint'); if (h) h.textContent = V.z < 0.5 ? 'touche une tranche pour ouvrir l’étagère' : 'pince pour resserrer, touche le disque du milieu pour le retourner';
+  const h = $('#vthint'); if (h) h.textContent = V.z < 0.5 ? 'touche une tranche pour ouvrir l’étagère' : 'pince pour zoomer, touche le disque du milieu pour le retourner';
   const b = $('#vtdense'); if (b) b.classList.toggle('on', V.z < 0.5);
 }
-// Pendant un zoom, le script place lui-même chaque disque à chaque image ; à la fin, le navigateur reprend la main.
+// Le script prend la main : le rail est figé, les disques sont placés à chaque image d'après V.pos et V.z.
 function vLive(on) {
   if (!V.stage) return;
+  const n = V.list.length;
   if (on) {
-    if (V.sda) { V.sda = false; V.stage.classList.remove('vsda'); drawVitrine(true); }
+    if (V.live) return;
+    V.lrs = V.rs; V.lpos = V.pos = clamp(V.sc.scrollLeft / V.rs, 0, n - 1);
+    V.live = true;
+    V.sc.style.overflowX = 'hidden';
+    if (V.sda) { V.sda = false; V.stage.classList.remove('vsda'); }
+    drawVitrine(true);
     return;
   }
-  LS.setItem('dc.vz', V.z.toFixed(3));
+  if (!V.live) return;
+  // Fin : une seule mise en page (largeur des emplacements), puis le navigateur reprend la main sur le défilement.
+  V.live = false;
+  const c = clamp(Math.round(V.pos), 0, n - 1);
+  V.stage.style.setProperty('--st', V.rs + 'px');
+  V.sc.style.overflowX = '';
+  V.sc.scrollLeft = c * V.rs;
+  V.lrs = V.rs;
+  try { LS.setItem('dc.vz', V.z.toFixed(3)); } catch (_) {}
   vHint();
-  if (SDA) {
-    vKeyframes(V.W);
-    V.sda = true; V.stage.classList.add('vsda');
-    for (const el of V.nodes.values()) { el.style.transform = ''; el._cv.style.transform = ''; el._sh.style.opacity = ''; }
-    for (const el of V.free) { el.style.transform = ''; el._cv.style.transform = ''; el._sh.style.opacity = ''; }
-  }
+  if (SDA) { vKeyframes(); V.sda = true; V.stage.classList.add('vsda'); }
   drawVitrine(true);
 }
-function vSetZ(z) {
-  V.z = clamp(z, 0, 1);
-  vSize(); vGeom();
-  V.stage.style.setProperty('--st', V.step + 'px');
-  V.sc.scrollLeft = Math.max(0, V.lastC) * V.step;
-  drawVitrine(true);
+function vStep() { vGeom(); vSize(); drawVitrine(); }
+function vPinchFrame() {
+  V.praf = 0;
+  const p = V.pz;
+  if (!p || !V.live) return;
+  V.z = soft(p.raw, ZMIN, ZMAX, 0.18);
+  vGeom(); vSize();
+  V.pos = soft(p.f - vInv(p.fx), 0, V.list.length - 1, 1.2);
+  drawVitrine();
 }
-function vZoomTo(target) {
+function vSettle() { vAnimate({ z: clamp(V.z, ZMIN, ZMAX), pos: clamp(Math.round(V.pos), 0, V.list.length - 1) }, 320); }
+function vAnimate(to, dur) {
   vLive(true);
-  const z0 = V.z, t0 = performance.now(), dur = 420;
+  cancelAnimationFrame(V.anim);
+  const z0 = V.z, p0 = V.pos, t0 = performance.now();
+  const zt = to.z == null ? z0 : to.z, pt = to.pos == null ? Math.round(p0) : to.pos;
   const tick = (now) => {
     const k = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3);
-    vSetZ(z0 + (target - z0) * e);
-    if (k < 1) requestAnimationFrame(tick); else vLive(false);
+    V.z = z0 + (zt - z0) * e; V.pos = p0 + (pt - p0) * e;
+    vStep();
+    if (k < 1) V.anim = requestAnimationFrame(tick);
+    else { V.anim = 0; V.pos = pt; vLive(false); }
   };
-  requestAnimationFrame(tick);
+  V.anim = requestAnimationFrame(tick);
+}
+// Changement de taille (rotation du téléphone) : on garde les mêmes disques et la même position, on ajuste seulement la géométrie.
+function vRelayout(anim) {
+  const v = $('#view');
+  if (!V.sc || !V.sc.isConnected || !v) return;
+  if (V.live) { cancelAnimationFrame(V.anim); cancelAnimationFrame(V.praf); V.anim = V.praf = 0; V.pz = null; V.pos = Math.round(V.pos); vLive(false); }
+  const m = vMeasure(v);
+  if (!anim && m.W === V.W && m.cw === V.cw && m.H === V.H) return;
+  const c = Math.max(0, V.lastC);
+  vSetSize(m); vGeom(); vSize();
+  V.stage.style.cssText = vStageCss();
+  V.lrs = V.rs;
+  V.sc.scrollLeft = c * V.rs;
+  vKeyframes();
+  drawVitrine(true);
+  V.tw = $('#vtscrub') ? $('#vtscrub').clientWidth : 0;
+  if (!anim || !V.stage.animate) return;
+  const ease = 'cubic-bezier(.2,.8,.2,1)', imm = m.imm;
+  V.stage.animate([{ opacity: 0, transform: 'scale(' + (imm ? 0.88 : 1.08) + ')' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: ease });
+  const fi = document.querySelector('.flowinfo');
+  if (fi) fi.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 260, easing: ease, fill: 'backwards' });
+  if (!imm) ['#main>.top', '#main>.chipbar', '.scrub', '.vhint', '#tabs'].forEach((q, k) => {
+    const el = document.querySelector(q);
+    if (el) el.animate([{ opacity: 0, transform: 'translateY(' + (q === '#tabs' ? 18 : -10) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 120 + k * 40, easing: ease, fill: 'backwards' });
+  });
 }
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 // Un disque de l'étagère ; les éléments sont recyclés (jamais recréés pendant l'élan).
+// Tranche et pochette « lointaine » utilisent la petite image ; la grande n'est chargée que près du centre.
 function makeCover() {
   const n = document.createElement('div');
   n.className = 'vc';
-  n.innerHTML = '<div class="vsp"><img alt="" decoding="async" draggable="false"><span></span></div><div class="vcv"><div class="vflip"><div class="vf front"><img alt="" decoding="async" draggable="false"><i></i></div><div class="vf back"></div></div></div>';
-  n._img = n.querySelectorAll('img'); n._front = n.querySelector('.front'); n._sh = n.querySelector('.front i');
-  n._sp = n.querySelector('.vsp'); n._txt = n.querySelector('.vsp span'); n._cv = n.querySelector('.vcv');
-  n._tf = ''; n._cf = ''; n._o = ''; n._src = null; n._i = -1;
+  n.innerHTML = '<div class="vsp"></div><div class="vfk"><i></i></div><div class="vcv"><div class="vflip"><div class="vf front"><img alt="" decoding="async" draggable="false" src="' + BLANK + '"><i></i></div><div class="vf back"></div></div></div>';
+  n._sp = n.children[0]; n._fk = n.children[1]; n._cv = n.children[2];
+  n._front = n._cv.firstChild.firstChild; n._img = n._front.firstChild; n._sh = n._front.lastChild; n._fs = n._fk.firstChild; n._fkk = '';
+  n._tf = n._cf = n._o = ''; n._th = null; n._full = ''; n._has = false; n._near = false; n._i = -1;
   return n;
 }
 function assignCover(n, it) {
-  const src = it.cover || BLANK;
-  if (n._src !== src) { n._src = src; n._img[0].src = src; n._img[1].src = src; }
-  const bg = it.cover ? '' : colorOf(it.artist + it.title);
-  n._front.style.background = bg; n._sp.style.background = bg;
-  n._txt.innerHTML = esc(it.artist) + '<i>•</i>' + esc(it.title);
+  const th = it.thumb || it.cover || '';
+  if (n._th !== th) {
+    n._th = th;
+    const bg = th ? 'url("' + th.replace(/"/g, '%22') + '")' : 'none', col = th ? '' : colorOf(it.artist + it.title);
+    for (const el of [n._sp, n._fk, n._front]) { el.style.backgroundImage = bg; el.style.backgroundColor = col; }
+  }
+  n._full = it.cover || '';
+  if (n._has) { n._has = false; n._img.src = BLANK; }
   n.classList.remove('flipped');
 }
 function backHtml(it) {
@@ -997,44 +1103,48 @@ async function flipCover(i) {
     try { await fetchDetail(it.id); if (node.classList.contains('flipped')) back.innerHTML = backHtml(it); } catch (_) {}
   }
 }
-// Précharge et décode les pochettes autour de la position, pour qu'aucune n'apparaisse en retard pendant l'élan.
+// Précharge les petites images autour de la position (et les grandes tout près du centre), pour qu'aucune n'arrive en retard.
 function preloadAround(c) {
-  const r = Math.min(V.win, 30) + 8;
-  for (let i = Math.max(0, c - r); i <= Math.min(V.list.length - 1, c + r); i++) {
-    const u = V.list[i].cover;
+  const n = V.list.length, r = V.win + 24;
+  for (let i = Math.max(0, c - r); i <= Math.min(n - 1, c + r); i++) {
+    const it = V.list[i], u = Math.abs(i - c) <= 6 ? it.cover : it.thumb || it.cover;
     if (!u || V.pre.has(u)) continue;
     V.pre.add(u);
-    const im = new Image(); im.decoding = 'async'; im.src = u;
-    if (im.decode) im.decode().catch(() => {});
+    new Image().src = u;
   }
 }
 function drawVitrine(force) {
   const sc = V.sc, n = V.list.length;
   if (!sc || !n) return;
-  const pos = clamp(sc.scrollLeft / V.step, 0, n - 1);
-  const c = Math.round(pos);
-  const lo = Math.max(0, c - V.win), hi = Math.min(n - 1, c + V.win);
+  const pos = V.live ? V.pos : clamp(sc.scrollLeft / V.rs, 0, n - 1);
+  const c = clamp(Math.round(pos), 0, n - 1);
+  const lo = Math.max(0, Math.floor(pos) - V.win), hi = Math.min(n - 1, Math.ceil(pos) + V.win);
   for (const [i, el] of V.nodes) if (i < lo || i > hi) { V.nodes.delete(i); el.style.visibility = 'hidden'; V.free.push(el); }
   for (let i = lo; i <= hi; i++) {
     if (V.nodes.has(i)) continue;
-    let el = V.free.pop();
-    if (!el) el = makeCover();
+    const el = V.free.pop() || makeCover();
     assignCover(el, V.list[i]);
-    V.slots[i].appendChild(el);
+    V.slots[i + 1].appendChild(el);
     el.style.visibility = '';
     el.style.zIndex = String(i + 1); // chaque disque passe devant la pochette du précédent
     el._i = i; el._tf = el._cf = el._o = '';
     V.nodes.set(i, el);
   }
-  if (!V.sda) for (const [i, el] of V.nodes) {
+  const js = !V.sda, lp = V.live ? V.lpos : pos, lr = V.live ? V.lrs : V.rs;
+  for (const [i, el] of V.nodes) {
+    const d = i - pos, ad = Math.abs(d), near = ad < NEAR;
+    if (near !== el._near) { el._near = near; el.classList.toggle('near', near); el._cf = el._o = ''; }
+    if (!near) vFake(el);
+    if (ad < 5) { if (!el._has && el._full) { el._has = true; el._img.src = el._full; } }
+    else if (ad > 7 && el._has) { el._has = false; el._img.src = BLANK; }
+    if (!js) continue;
     if (force) el._tf = el._cf = el._o = '';
-    const d = i - pos;
-    const tf = 'translate3d(' + (vX(d) - d * V.step).toFixed(1) + 'px,0,0)';
+    const tf = 'translate3d(' + (vPos(d) - (i - lp) * lr).toFixed(1) + 'px,0,0) scale(' + vScale(d).toFixed(3) + ')';
     if (el._tf !== tf) { el._tf = tf; el.style.transform = tf; }
-    const far = Math.abs(d) > 3;
-    const cf = far ? 'perspective(' + V.pp + 'px) rotateY(' + V.thr.toFixed(1) + 'deg)' : vCf(d);
+    if (!near) continue;
+    const cf = vCf(d);
     if (el._cf !== cf) { el._cf = cf; el._cv.style.transform = cf; }
-    const o = far ? vSh(9) : vSh(d);
+    const o = vSh(d).toFixed(3);
     if (el._o !== o) { el._o = o; el._sh.style.opacity = o; }
   }
   if (V.th) V.th.style.transform = 'translate3d(' + ((n > 1 ? pos / (n - 1) : 0.5) * V.tw).toFixed(1) + 'px,0,0)';
@@ -1042,9 +1152,12 @@ function drawVitrine(force) {
     const prev = V.nodes.get(V.lastC);
     if (prev) prev.classList.remove('flipped');
     V.lastC = c; S.pos = c;
-    setInfo(V.list[c]);
+    const it = V.list[c];
+    setInfo(it);
     if (V.count) V.count.textContent = (c + 1) + ' / ' + n;
     preloadAround(c);
+    clearTimeout(V.saveT);
+    V.saveT = setTimeout(() => { try { LS.setItem('dc.vid', String(it.id)); } catch (_) {} }, 600);
   }
 }
 let vRz = 0;
@@ -1052,54 +1165,101 @@ window.addEventListener('resize', () => {
   if (S.tab !== 'collection') return;
   const changed = applyImmersive();
   if (S.view !== 'vitrine') { if (changed) render(); return; }
+  if (changed) vRelayout(true);
   clearTimeout(vRz);
-  vRz = setTimeout(() => { if (S.tab === 'collection' && S.view === 'vitrine' && !S.sheetId) renderView(); }, changed ? 60 : 200);
+  vRz = setTimeout(() => vRelayout(false), 260);
 });
 
-/* Effet 3D au gyroscope : l'étagère pivote légèrement quand on incline le téléphone. */
-const G = { on: LS.getItem('dc.gyro') !== '0', listening: false, asking: false, lr: 0, ud: 0, blr: null, bud: null, slr: 0, sud: 0, raf: 0 };
-function gyroEvt(e) {
+/* Effet 3D au gyroscope : quand on tourne le téléphone, l'étagère pivote en sens inverse, comme si elle restait fixe dans la pièce. */
+const G = { on: LS.getItem('dc.gyro') !== '0', listening: false, asking: false, denied: false, got: false, mode: '', lr: 0, ud: 0, slr: 0, sud: 0, t: 0, raf: 0, blr: null, bud: null };
+const scrAngle = () => (typeof window.orientation === 'number' ? window.orientation : screen.orientation && typeof screen.orientation.angle === 'number' ? screen.orientation.angle : 0);
+// ramène une mesure du téléphone aux axes de l'écran : [autour de sa verticale, autour de son horizontale]
+function gyroAxes(b, g) {
+  const a = scrAngle();
+  if (a === 90) return [b, -g];
+  if (a === -90 || a === 270) return [-b, g];
+  if (a === 180) return [-g, -b];
+  return [g, b];
+}
+const vitrineOn = () => S.tab === 'collection' && S.view === 'vitrine' && V.sc && V.sc.isConnected;
+// Vitesse de rotation (gyroscope) intégrée : réagit à chaque mouvement, puis revient doucement au neutre.
+function gyroMotion(e) {
+  if (!vitrineOn()) { gyroUnlisten(); return; }
+  const r = e.rotationRate;
+  if (!r || (r.beta == null && r.gamma == null)) {
+    if (!G.got) { G.mode = 'orient'; gyroUnlisten(); gyroListen(); }
+    return;
+  }
+  G.got = true;
+  const now = performance.now(), dt = G.t ? clamp((now - G.t) / 1000, 0.001, 0.1) : 0.016;
+  G.t = now;
+  const [vl, vu] = gyroAxes(r.beta || 0, r.gamma || 0), leak = Math.exp(-dt / 1.8);
+  G.lr = clamp((G.lr + vl * dt) * leak, -24, 24);
+  G.ud = clamp((G.ud + vu * dt) * leak, -24, 24);
+  if (!G.raf) G.raf = requestAnimationFrame(gyroTick);
+}
+// Sans gyroscope : l'inclinaison, avec un neutre qui suit doucement la main.
+function gyroOrient(e) {
+  if (!vitrineOn()) { gyroUnlisten(); return; }
   if (e.beta == null || e.gamma == null) return;
-  const a = (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle : (window.orientation || 0);
-  let lr, ud;
-  if (a === 90) { lr = e.beta; ud = -e.gamma; }
-  else if (a === -90 || a === 270) { lr = -e.beta; ud = e.gamma; }
-  else if (a === 180) { lr = -e.gamma; ud = -e.beta; }
-  else { lr = e.gamma; ud = e.beta; }
-  if (G.blr === null || Math.abs(lr - G.blr) > 60) { G.blr = lr; G.bud = ud; }
-  G.lr = lr; G.ud = ud;
+  G.got = true;
+  const [lr, ud] = gyroAxes(e.beta, e.gamma);
+  if (G.blr === null || Math.abs(lr - G.blr) > 60 || Math.abs(ud - G.bud) > 60) { G.blr = lr; G.bud = ud; }
+  G.blr += (lr - G.blr) * 0.015; G.bud += (ud - G.bud) * 0.015;
+  G.lr = clamp(lr - G.blr, -24, 24); G.ud = clamp(ud - G.bud, -24, 24);
   if (!G.raf) G.raf = requestAnimationFrame(gyroTick);
 }
 function gyroTick() {
   G.raf = 0;
   const sc = V.sc;
   if (!sc || !sc.isConnected) return;
-  // le neutre suit doucement la position de la main : on peut tenir le téléphone comme on veut
-  G.blr += (G.lr - G.blr) * 0.012; G.bud += (G.ud - G.bud) * 0.012;
-  const tx = clamp(G.lr - G.blr, -18, 18), ty = clamp(G.ud - G.bud, -18, 18);
-  G.slr += (tx - G.slr) * 0.18; G.sud += (ty - G.sud) * 0.18;
-  sc.style.transform = 'perspective(' + Math.round(V.cw * 4) + 'px) rotateY(' + (G.slr * 0.45).toFixed(2) + 'deg) rotateX(' + (-G.sud * 0.3).toFixed(2) + 'deg) translate3d(' + (-G.slr * 0.8).toFixed(1) + 'px,0,0)';
-  if (Math.abs(tx - G.slr) > 0.03 || Math.abs(ty - G.sud) > 0.03) G.raf = requestAnimationFrame(gyroTick);
+  G.slr += (G.lr - G.slr) * 0.2; G.sud += (G.ud - G.sud) * 0.2;
+  const y = G.slr, x = G.sud;
+  sc.style.transform = 'perspective(' + Math.round(V.cw * 3.2) + 'px) translate3d(' + (y * 1.5).toFixed(1) + 'px,' + (x * 0.8).toFixed(1) + 'px,0) rotateY(' + (-y * 0.75).toFixed(2) + 'deg) rotateX(' + (x * 0.5).toFixed(2) + 'deg)';
+  if (Math.abs(G.lr - G.slr) > 0.02 || Math.abs(G.ud - G.sud) > 0.02) G.raf = requestAnimationFrame(gyroTick);
 }
-function gyroStart(fromGesture) {
-  if (G.listening || typeof DeviceOrientationEvent === 'undefined') return;
-  const listen = () => { if (G.listening) return; G.listening = true; G.blr = null; window.addEventListener('deviceorientation', gyroEvt); };
-  if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-    if (!fromGesture || G.asking) return; // l'iPhone n'autorise la demande qu'après un geste
-    G.asking = true;
-    DeviceOrientationEvent.requestPermission().then((r) => { G.asking = false; if (r === 'granted') listen(); }, () => { G.asking = false; });
-  } else listen();
+function gyroListen() {
+  if (G.listening || !G.on || (!window.DeviceMotionEvent && !window.DeviceOrientationEvent)) return;
+  G.listening = true; G.t = 0; G.blr = null;
+  if (G.mode === 'orient' || !window.DeviceMotionEvent) window.addEventListener('deviceorientation', gyroOrient);
+  else window.addEventListener('devicemotion', gyroMotion);
 }
-function gyroStop() {
-  window.removeEventListener('deviceorientation', gyroEvt);
+function gyroUnlisten() {
+  window.removeEventListener('devicemotion', gyroMotion);
+  window.removeEventListener('deviceorientation', gyroOrient);
   G.listening = false;
+}
+// L'iPhone ne propose l'autorisation que juste après un toucher : on la demande dès le premier toucher dans la vitrine
+// (ou sur le bouton « Vitrine » lui-même).
+function gyroAsk() {
+  if (!G.on || G.denied) return;
+  gyroListen();
+  if (G.asking || G.got || G.ok) return;
+  const M = window.DeviceMotionEvent, O = window.DeviceOrientationEvent;
+  const req = M && typeof M.requestPermission === 'function' ? () => M.requestPermission() : O && typeof O.requestPermission === 'function' ? () => O.requestPermission() : null;
+  if (!req) return;
+  G.asking = true;
+  let p;
+  try { p = req(); } catch (_) { G.asking = false; return; }
+  Promise.resolve(p).then((r) => {
+    G.asking = false;
+    if (r === 'granted') { G.ok = true; gyroUnlisten(); gyroListen(); }
+    else { G.denied = true; const b = $('#vtgyro'); if (b) b.classList.remove('on'); }
+  }, () => { G.asking = false; });
+}
+const gyroGesture = (e) => { if (G.on && !G.got && !G.ok && (vitrineOn() || (e.target.closest && e.target.closest('[data-view="vitrine"]')))) gyroAsk(); };
+document.addEventListener('touchend', gyroGesture, { capture: true, passive: true });
+document.addEventListener('click', gyroGesture, true);
+function gyroStop() {
+  gyroUnlisten();
+  G.got = false; G.lr = G.ud = G.slr = G.sud = 0;
   if (V.sc) V.sc.style.transform = '';
 }
 function gyroToggle() {
-  G.on = !G.on;
-  LS.setItem('dc.gyro', G.on ? '1' : '0');
-  const b = $('#vtgyro'); if (b) b.classList.toggle('on', G.on);
-  if (G.on) gyroStart(true); else gyroStop();
+  if (G.denied) { G.denied = false; G.on = true; } else G.on = !G.on;
+  try { LS.setItem('dc.gyro', G.on ? '1' : '0'); } catch (_) {}
+  if (G.on) gyroAsk(); else gyroStop();
+  const b = $('#vtgyro'); if (b) b.classList.toggle('on', G.on && !G.denied);
 }
 
 /* ---------- Frise des années ---------- */
