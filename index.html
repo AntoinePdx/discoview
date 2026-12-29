@@ -176,6 +176,40 @@ h1{margin:0;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em
 .tdec span{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.03em;font-size:38px;line-height:1;color:var(--acct)}
 .tdec small{font-size:10px;color:var(--mute);white-space:nowrap}
 /* Feuille disque */
+/* Tirage au hasard */
+.dicebtn{flex:none;width:40px;height:40px;border:0;border-radius:14px;background:rgba(var(--tint),.08);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.dicebtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.dicebtn svg circle{fill:currentColor;stroke:none}
+.dicebtn:active{transform:scale(.9)}
+.dicebtn.no{animation:dno .4s}
+@keyframes dno{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#dice{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(env(safe-area-inset-top) + 60px) 24px calc(env(safe-area-inset-bottom) + 24px);background:rgba(var(--bgc),.88);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:0;transition:opacity .25s ease-out;overscroll-behavior:contain;touch-action:manipulation}
+#dice.open{display:flex}
+#dice.show{opacity:1}
+#dice .dx{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:16px;font-size:22px;line-height:1}
+.dsl{--ds:min(62vw,44vh,330px);position:relative;width:var(--ds);height:var(--ds);margin-right:calc(var(--ds) * .155);flex:none}
+.dcov{position:absolute;inset:0;z-index:1;padding:0;border:0;border-radius:4px;overflow:hidden;background:var(--ph);box-shadow:0 18px 40px rgba(var(--shc),.3),0 2px 6px rgba(var(--shc),.2);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.dcov img{width:100%;height:100%;object-fit:cover;display:block}
+.dcov .ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;font-size:15px;color:rgba(255,255,255,.85);text-align:left}
+.drec{position:absolute;top:2.5%;left:2.5%;width:95%;height:95%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 31%,rgba(255,255,255,0) 33%,rgba(255,255,255,0) 52%,rgba(255,255,255,.05) 53%,rgba(255,255,255,0) 55%,rgba(255,255,255,0) 74%,rgba(255,255,255,.06) 75%,rgba(255,255,255,0) 77%),conic-gradient(from 30deg,#121011,#242122,#121011,#1e1b1c,#121011);box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.drec i{position:absolute;left:34%;top:34%;width:32%;height:32%;border-radius:50%;background:var(--amber)}
+.drec i::after{content:'';position:absolute;left:44%;top:44%;width:12%;height:12%;border-radius:50%;background:#121011}
+.dsl.out .dcov{transform:translateX(-12%)}
+.dsl.out .drec{transform:translateX(30%) rotate(150deg)}
+.dtx{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;max-width:min(92vw,440px);min-height:64px}
+.dtx b{font-family:"Inter Tight",Inter,sans-serif;font-size:21px;font-weight:600;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dtx span{font-size:15px;color:var(--acct)}
+.dtx small{font-size:12px;color:var(--mute)}
+#dice.rolling .dtx{opacity:.55}
+.dright{display:flex;flex-direction:column;align-items:center;gap:16px}
+.dbt{display:flex;gap:10px}
+.dbt .btn{min-width:130px}
+#dice.rolling .dbt{opacity:.4;pointer-events:none}
+.dscope{font-size:11px;color:var(--mute);text-align:center}
+.wall .cov.picked{animation:dpick 1.6s ease-out}
+@keyframes dpick{0%,40%{outline:3px solid var(--acct);outline-offset:2px;z-index:1}100%{outline:3px solid transparent;outline-offset:2px}}
+@media (prefers-reduced-motion:reduce){.dcov,.drec{transition:none}}
+@media (max-height:500px){#dice{flex-direction:row;flex-wrap:wrap;align-content:center;gap:12px 28px;padding-top:calc(env(safe-area-inset-top) + 16px)}.dsl{--ds:min(64vh,300px)}.dtx{align-items:flex-start;text-align:left;max-width:40vw}.dright{display:flex;flex-direction:column;gap:14px;align-items:flex-start}}
 #sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);-webkit-overflow-scrolling:touch}
 #sheet.open{transform:none}
 .grab{width:38px;height:5px;border-radius:3px;background:rgba(var(--tint),.25);margin:0 auto -4px}
@@ -307,6 +341,7 @@ details summary::-webkit-details-marker{display:none}
     <button data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Réglages</button>
   </nav>
 </div>
+<div id="dice" aria-modal="true" role="dialog" aria-label="Un disque au hasard"></div>
 <div id="sheet" aria-modal="true" role="dialog"></div>
 
 <script>
@@ -699,7 +734,7 @@ function viewCollection() {
   const views = [['mur', 'Mur'], ['vitrine', 'Vitrine'], ['frise', 'Frise']];
   return header(DEMO ? 'Collection de démo' : 'Chez ' + S.user, 'Ma collection',
     '<div class="modes"><div class="seg seg3" role="group" aria-label="Mode d’affichage">' + views.map(([k, l]) => '<button data-view="' + k + '" class="' + (S.view === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
-    (S.view === 'mur' ? sizesHtml() : '') + '</div>' +
+    (S.view === 'mur' ? sizesHtml() : '') + '<button class="dicebtn" data-dice aria-label="Un disque au hasard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.3" cy="8.3" r="1.5"/><circle cx="15.7" cy="8.3" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="8.3" cy="15.7" r="1.5"/><circle cx="15.7" cy="15.7" r="1.5"/></svg></button></div>' +
     '<div class="tools"><input id="q" type="search" enterkeyhint="search" placeholder="Disque, artiste, label…" value="' + esc(S.q) + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">' + (S.view === 'frise' ? '' : sortSel) + '</div>' +
     '') + '<div class="chipbar' + (S.view === 'mur' ? ' stick' : '') + '"><div class="chips">' + chips + '</div></div>' + '<section id="view" style="flex:1;display:flex;flex-direction:column"></section>';
 }
@@ -1351,7 +1386,7 @@ window.addEventListener('resize', () => {
 });
 // Ordinateur : flèches gauche / droite pour passer d'un disque à l'autre.
 document.addEventListener('keydown', (e) => {
-  if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || !vitrineOn() || e.target.closest('input, textarea, select')) return;
+  if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || !vitrineOn() || e.target.closest('input, textarea, select') || $('#dice').classList.contains('open')) return;
   e.preventDefault();
   vAnimate({ pos: clamp(V.lastC + (e.key === 'ArrowRight' ? 1 : -1), 0, V.list.length - 1) }, 260);
 });
@@ -1582,6 +1617,108 @@ async function openSheet(id) {
   }
 }
 function closeSheet() { const wasLab = !!LE; LE = null; S.sheetId = null; $('#sheet').classList.remove('open'); if (wasLab && S.tab === 'labels') { const st = $('#main').scrollTop; render(); $('#main').scrollTop = st; } }
+
+/* ---------- Un disque au hasard ---------- */
+// Tiré parmi les disques affichés (dossier, filtre et recherche en cours) ; les derniers tirés sont évités.
+const D = { id: 0, pool: [], hist: [], timer: 0, roll: 0 };
+const dImg = (it) => it.thumb || it.cover || '';
+function diceScope(n) {
+  const f = S.folder && S.folders.find((x) => x.id === S.folder), bits = [];
+  if (f) bits.push(f.name);
+  if (S.filter) bits.push(S.filter.value);
+  if (S.q.trim()) bits.push('« ' + S.q.trim() + ' »');
+  return 'Tiré parmi ' + plural(n, 'disque') + (bits.length ? ' · ' + bits.join(' · ') : ' de ta collection');
+}
+function openDice() {
+  const pool = S.tab === 'collection' ? list() : S.items.slice();
+  if (!pool.length) { const b = document.querySelector('[data-dice]'); if (b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); } return; }
+  D.pool = pool;
+  const el = $('#dice');
+  el.innerHTML = '<button class="iconbtn dx" data-dclose aria-label="Fermer">×</button>' +
+    '<div class="dsl"><div class="drec"><i></i></div><button class="dcov" data-dfiche aria-label="Voir la fiche"><img alt="" decoding="async"></button></div>' +
+    '<div class="dright"><div class="dtx" aria-live="polite"><b></b><span></span><small></small></div>' +
+    '<div class="dbt"><button class="btn ghost" data-dagain>Encore un</button><button class="btn" data-dfiche>Voir la fiche</button></div>' +
+    '<div class="dscope"></div></div>';
+  el.querySelector('.dscope').textContent = diceScope(pool.length);
+  el.classList.add('open');
+  requestAnimationFrame(() => el.classList.add('show'));
+  diceRoll();
+}
+function diceShow(it, final) {
+  const el = $('#dice'), img = el.querySelector('.dcov img'), cov = el.querySelector('.dcov');
+  const src = dImg(it);
+  let ph = cov.querySelector('.ph');
+  if (src) { if (ph) ph.remove(); img.style.visibility = ''; img.src = src; }
+  else { img.style.visibility = 'hidden'; if (!ph) { ph = document.createElement('span'); ph.className = 'ph'; cov.appendChild(ph); } ph.style.background = colorOf(it.artist + it.title); ph.textContent = it.title; }
+  const tx = el.querySelector('.dtx');
+  tx.children[0].textContent = it.title;
+  tx.children[1].textContent = it.artist;
+  tx.children[2].textContent = final ? [yearTxt(it), it.label, folderName(it.folder).replace('Dossier · ', '')].filter(Boolean).join(' · ') : '';
+  if (final && it.cover && it.cover !== src) { const big = new Image(); big.onload = () => { if (D.id === it.id) img.src = it.cover; }; big.src = it.cover; }
+}
+function diceRoll() {
+  const el = $('#dice');
+  if (!el.classList.contains('open')) return;
+  clearTimeout(D.timer);
+  const pool = D.pool, n = pool.length;
+  // évite les derniers disques tirés, tant qu'il en reste d'autres
+  const keep = Math.min(12, Math.floor(n / 2));
+  const recent = new Set(D.hist.slice(-keep));
+  const cand = pool.filter((it) => !recent.has(it.id));
+  const pick = (cand.length ? cand : pool)[Math.floor(Math.random() * (cand.length || n))];
+  D.id = pick.id; D.hist.push(pick.id); if (D.hist.length > 40) D.hist.shift();
+  const sl = el.querySelector('.dsl');
+  sl.classList.remove('out');
+  // défilé de pochettes qui ralentit, puis le disque tiré sort de sa pochette
+  const seq = [];
+  if (n > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const others = pool.filter((it) => it.id !== pick.id);
+    for (let k = 0; k < Math.min(11, others.length); k++) seq.push(others.splice(Math.floor(Math.random() * others.length), 1)[0]);
+  }
+  const ready = new Set();
+  seq.concat(pick).forEach((it) => { const u = dImg(it); if (!u) { ready.add(it.id); return; } const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => ready.add(it.id); im.src = u; });
+  if (pick.cover) { const big = new Image(); big.src = pick.cover; }
+  const cov = el.querySelector('.dcov'), roll = ++D.roll;
+  el.classList.toggle('rolling', seq.length > 0);
+  let k = 0;
+  const step = () => {
+    if (roll !== D.roll || !el.classList.contains('open')) return;
+    if (k < seq.length) {
+      const it = seq[k], f = k / Math.max(1, seq.length - 1);
+      k++;
+      if (ready.has(it.id) || k === 1) {
+        diceShow(it, false);
+        if (cov.animate) cov.animate([{ transform: 'translateY(-7px) scale(.97)' }, { transform: 'none' }], { duration: 110, easing: 'ease-out' });
+      }
+      D.timer = setTimeout(step, 45 + 230 * Math.pow(f, 2.2));
+      return;
+    }
+    diceShow(pick, true);
+    el.classList.remove('rolling');
+    if (cov.animate && seq.length) cov.animate([{ transform: 'scale(1.05)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    D.timer = setTimeout(() => { if (roll === D.roll) sl.classList.add('out'); }, seq.length ? 160 : 0);
+  };
+  step();
+}
+// En refermant, on retrouve le disque tiré à sa place : au milieu de la vitrine, ou mis en évidence dans le mur.
+function closeDice(go) {
+  const el = $('#dice');
+  if (!el.classList.contains('open')) return;
+  clearTimeout(D.timer); D.roll++;
+  el.classList.remove('show');
+  setTimeout(() => { if (!el.classList.contains('show')) { el.classList.remove('open', 'rolling'); el.innerHTML = ''; } }, 260);
+  const id = D.id;
+  if (!go || !id || S.tab !== 'collection') return;
+  if (S.view === 'vitrine' && V.stage && V.stage.isConnected) {
+    const i = V.list.findIndex((it) => it.id === id);
+    if (i >= 0) vAnimate({ pos: i }, clamp(400 + Math.abs(i - V.pos) * 6, 450, 1100));
+  } else if (S.view === 'mur') {
+    const b = document.querySelector('.wall [data-open="' + id + '"]');
+    if (b) { b.scrollIntoView({ block: 'center', behavior: 'smooth' }); b.classList.remove('picked'); void b.offsetWidth; b.classList.add('picked'); }
+  }
+}
+$('#dice').addEventListener('click', (e) => { if (e.target.id === 'dice') closeDice(true); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#dice').classList.contains('open') && !S.sheetId) closeDice(true); });
 
 function sheetHtml(id) {
   const it = S.items.find((x) => x.id === id);
@@ -2094,6 +2231,10 @@ document.addEventListener('click', (e) => {
   else if (ds.cols) { S.cols = Number(ds.cols); LS.setItem('dc.cols', String(S.cols)); document.querySelectorAll('[data-cols]').forEach((b) => b.classList.toggle('on', b === t)); renderView(); }
   else if (ds.view) { S.view = ds.view; LS.setItem('dc.view', S.view); render(); }
   else if (ds.open) openSheet(Number(ds.open));
+  else if ('dice' in ds) openDice();
+  else if ('dagain' in ds) diceRoll();
+  else if ('dfiche' in ds) { if (D.id) openSheet(D.id); }
+  else if ('dclose' in ds) closeDice(true);
   else if (ds.labedit) openLabelEditor(Number(ds.labedit));
   else if ('nolabel' in ds) { const on = S.filter && S.filter.type === 'nolabel'; S.filter = on ? null : { type: 'nolabel', value: 'Sans étiquette' }; S.folder = 0; S.pos = 0; render(); }
   else if (ds.lseg) { L.seg = ds.lseg; render(); }
